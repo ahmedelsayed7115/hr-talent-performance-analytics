@@ -1,0 +1,256 @@
+table Dim_Employee
+	lineageTag: 20000000-0000-4000-8000-000000000040
+
+	column EmployeeNumber
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 20000000-0000-4000-8000-000000000041
+		summarizeBy: none
+		sourceColumn: EmployeeNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 20000000-0000-4000-8000-000000000042
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: 20000000-0000-4000-8000-000000000043
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 20000000-0000-4000-8000-000000000044
+		summarizeBy: none
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeBand
+		dataType: string
+		lineageTag: 20000000-0000-4000-8000-000000000045
+		summarizeBy: none
+		sourceColumn: AgeBand
+		sortByColumn: AgeBandSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeBandSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 20000000-0000-4000-8000-000000000046
+		summarizeBy: none
+		sourceColumn: AgeBandSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column TenureBand
+		dataType: string
+		lineageTag: 20000000-0000-4000-8000-000000000047
+		summarizeBy: none
+		sourceColumn: TenureBand
+		sortByColumn: TenureBandSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column TenureBandSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 20000000-0000-4000-8000-000000000048
+		summarizeBy: none
+		sourceColumn: TenureBandSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncomeBand
+		dataType: string
+		lineageTag: 20000000-0000-4000-8000-000000000049
+		summarizeBy: none
+		sourceColumn: IncomeBand
+		sortByColumn: IncomeBandSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncomeBandSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 20000000-0000-4000-8000-00000000004a
+		summarizeBy: none
+		sourceColumn: IncomeBandSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column DistanceBand
+		dataType: string
+		lineageTag: 20000000-0000-4000-8000-00000000004b
+		summarizeBy: none
+		sourceColumn: DistanceBand
+		sortByColumn: DistanceBandSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column DistanceBandSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 20000000-0000-4000-8000-00000000004c
+		summarizeBy: none
+		sourceColumn: DistanceBandSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobLevelLabel
+		dataType: string
+		lineageTag: 20000000-0000-4000-8000-00000000004d
+		summarizeBy: none
+		sourceColumn: JobLevelLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkLifeBalanceLabel
+		dataType: string
+		lineageTag: 20000000-0000-4000-8000-00000000004e
+		summarizeBy: none
+		sourceColumn: WorkLifeBalanceLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobSatisfactionLabel
+		dataType: string
+		lineageTag: 20000000-0000-4000-8000-00000000004f
+		summarizeBy: none
+		sourceColumn: JobSatisfactionLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnvironmentSatisfactionLabel
+		dataType: string
+		lineageTag: 20000000-0000-4000-8000-000000000050
+		summarizeBy: none
+		sourceColumn: EnvironmentSatisfactionLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpDepartment
+		dataType: string
+		lineageTag: a9f57320-67b4-5234-b95c-dfdacba66913
+		summarizeBy: none
+		sourceColumn: EmpDepartment
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpJobRole
+		dataType: string
+		lineageTag: ac4f64e5-3fb4-5c7c-ae51-4f37d178fe28
+		summarizeBy: none
+		sourceColumn: EmpJobRole
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpOverTime
+		dataType: string
+		lineageTag: 37392ea3-5d82-55c5-adfa-e38f81608e74
+		summarizeBy: none
+		sourceColumn: EmpOverTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpJobLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 9425283a-5f30-586d-a60c-3eb830a7fcb6
+		summarizeBy: none
+		sourceColumn: EmpJobLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpTenureYrs
+		dataType: int64
+		formatString: 0"y"
+		lineageTag: 38938ea6-6fc9-5c97-bcfb-959c8d3f4594
+		summarizeBy: none
+		sourceColumn: EmpTenureYrs
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpYrsNoPromo
+		dataType: int64
+		formatString: 0"y"
+		lineageTag: ca96b155-4295-52cf-becd-b49636c64773
+		summarizeBy: none
+		sourceColumn: EmpYrsNoPromo
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpMonthlyIncome
+		dataType: int64
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 0d2490a8-7b03-5af3-8873-89f8fcbd0c37
+		summarizeBy: none
+		sourceColumn: EmpMonthlyIncome
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpTalentTier
+		dataType: string
+		lineageTag: abc3c6c9-10fa-5d5d-b24d-c6f282c4c0c0
+		summarizeBy: none
+		sourceColumn: EmpTalentTier
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Employee = m
+		mode: import
+		source =
+				let
+				    Source = stg_HR_Raw,
+				    SelectedCols = Table.SelectColumns(Source, {
+				        "EmployeeNumber", "Gender", "MaritalStatus", "Age",
+				        "Department", "JobRole", "OverTime", "YearsAtCompany",
+				        "YearsSinceLastPromotion", "MonthlyIncome", "DistanceFromHome",
+				        "JobLevel", "PerformanceRating", "WorkLifeBalance",
+				        "JobSatisfaction", "EnvironmentSatisfaction"
+				    }),
+				    AddAgeBand = Table.AddColumn(SelectedCols, "AgeBand", each if [Age] < 25 then "18-24" else if [Age] < 35 then "25-34" else if [Age] < 45 then "35-44" else if [Age] < 55 then "45-54" else "55+", type text),
+				    AddAgeSort = Table.AddColumn(AddAgeBand, "AgeBandSort", each if [Age] < 25 then 1 else if [Age] < 35 then 2 else if [Age] < 45 then 3 else if [Age] < 55 then 4 else 5, Int64.Type),
+				    AddTenureBand = Table.AddColumn(AddAgeSort, "TenureBand", each if [YearsAtCompany] <= 1 then "0-1 yrs" else if [YearsAtCompany] <= 3 then "2-3 yrs" else if [YearsAtCompany] <= 5 then "4-5 yrs" else if [YearsAtCompany] <= 10 then "6-10 yrs" else "11+ yrs", type text),
+				    AddTenureSort = Table.AddColumn(AddTenureBand, "TenureBandSort", each if [YearsAtCompany] <= 1 then 1 else if [YearsAtCompany] <= 3 then 2 else if [YearsAtCompany] <= 5 then 3 else if [YearsAtCompany] <= 10 then 4 else 5, Int64.Type),
+				    AddIncomeBand = Table.AddColumn(AddTenureSort, "IncomeBand", each if [MonthlyIncome] < 3000 then "<$3k" else if [MonthlyIncome] < 5000 then "$3k-$5k" else if [MonthlyIncome] < 8000 then "$5k-$8k" else if [MonthlyIncome] < 12000 then "$8k-$12k" else "$12k+", type text),
+				    AddIncomeSort = Table.AddColumn(AddIncomeBand, "IncomeBandSort", each if [MonthlyIncome] < 3000 then 1 else if [MonthlyIncome] < 5000 then 2 else if [MonthlyIncome] < 8000 then 3 else if [MonthlyIncome] < 12000 then 4 else 5, Int64.Type),
+				    AddDistBand = Table.AddColumn(AddIncomeSort, "DistanceBand", each if [DistanceFromHome] <= 5 then "1-5 mi" else if [DistanceFromHome] <= 10 then "6-10 mi" else if [DistanceFromHome] <= 20 then "11-20 mi" else "21+ mi", type text),
+				    AddDistSort = Table.AddColumn(AddDistBand, "DistanceBandSort", each if [DistanceFromHome] <= 5 then 1 else if [DistanceFromHome] <= 10 then 2 else if [DistanceFromHome] <= 20 then 3 else 4, Int64.Type),
+				    AddJobLvl = Table.AddColumn(AddDistSort, "JobLevelLabel", each "Level " & Text.From([JobLevel]), type text),
+				    AddWLB = Table.AddColumn(AddJobLvl, "WorkLifeBalanceLabel", each if [WorkLifeBalance] = 1 then "1 - Bad" else if [WorkLifeBalance] = 2 then "2 - Good" else if [WorkLifeBalance] = 3 then "3 - Better" else "4 - Best", type text),
+				    AddJobSat = Table.AddColumn(AddWLB, "JobSatisfactionLabel", each if [JobSatisfaction] = 1 then "1 - Low" else if [JobSatisfaction] = 2 then "2 - Medium" else if [JobSatisfaction] = 3 then "3 - High" else "4 - Very High", type text),
+				    AddEnvSat = Table.AddColumn(AddJobSat, "EnvironmentSatisfactionLabel", each if [EnvironmentSatisfaction] = 1 then "1 - Low" else if [EnvironmentSatisfaction] = 2 then "2 - Medium" else if [EnvironmentSatisfaction] = 3 then "3 - High" else "4 - Very High", type text),
+				    AddEmpTalent = Table.AddColumn(AddEnvSat, "EmpTalentTier", each if [PerformanceRating] = 4 or [JobLevel] >= 3 then "High Talent" else "Standard", type text),
+				    RenamedProfile = Table.RenameColumns(AddEmpTalent, {
+				        {"Department", "EmpDepartment"},
+				        {"JobRole", "EmpJobRole"},
+				        {"OverTime", "EmpOverTime"},
+				        {"JobLevel", "EmpJobLevel"},
+				        {"YearsAtCompany", "EmpTenureYrs"},
+				        {"YearsSinceLastPromotion", "EmpYrsNoPromo"},
+				        {"MonthlyIncome", "EmpMonthlyIncome"}
+				    }),
+				    FinalCols = Table.RemoveColumns(RenamedProfile, {"DistanceFromHome", "PerformanceRating", "WorkLifeBalance", "JobSatisfaction", "EnvironmentSatisfaction"})
+				in
+				    FinalCols
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

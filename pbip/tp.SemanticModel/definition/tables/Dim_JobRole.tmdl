@@ -1,0 +1,36 @@
+table Dim_JobRole
+	lineageTag: 20000000-0000-4000-8000-000000000010
+
+	column JobRole
+		dataType: string
+		isKey
+		lineageTag: 20000000-0000-4000-8000-000000000011
+		summarizeBy: none
+		sourceColumn: JobRole
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoleTier
+		dataType: string
+		lineageTag: 20000000-0000-4000-8000-000000000012
+		summarizeBy: none
+		sourceColumn: RoleTier
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_JobRole = m
+		mode: import
+		source =
+				let
+				    Source = stg_HR_Raw,
+				    SelectedCols = Table.SelectColumns(Source, {"JobRole"}),
+				    DistinctRows = Table.Distinct(SelectedCols),
+				    Sorted = Table.Sort(DistinctRows, {{"JobRole", Order.Ascending}}),
+				    AddedTier = Table.AddColumn(Sorted, "RoleTier", each if List.Contains({"Manager", "Research Director", "Manufacturing Director"}, [JobRole]) then "Leadership" else "Individual Contributor", type text)
+				in
+				    AddedTier
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,1671 @@
+table _Measures
+	lineageTag: 50000000-0000-4000-8000-000000000001
+
+	measure 'Total Employees' =
+			VAR _Count = COUNTROWS ( Fact_HR_Attrition )
+			RETURN
+			    _Count
+		formatString: #,0
+		displayFolder: 01. Core KPIs
+		lineageTag: 32e7cad5-78c9-59b7-a234-1d6b649f3bcf
+
+	measure 'Attrition Count' =
+			VAR _Exits = SUM ( Fact_HR_Attrition[AttritionFlag] )
+			RETURN
+			    COALESCE ( _Exits, 0 )
+		formatString: #,0
+		displayFolder: 01. Core KPIs
+		lineageTag: 8e19c0fd-36f2-56b0-b70a-d4d6de6558d2
+
+	measure 'Active Employees' =
+			VAR _Active = SUM ( Fact_HR_Attrition[ActiveFlag] )
+			RETURN
+			    COALESCE ( _Active, 0 )
+		formatString: #,0
+		displayFolder: 01. Core KPIs
+		lineageTag: c5e798b5-59f4-5feb-bf44-dd28ccf7b49d
+
+	measure 'Attrition Rate %' =
+			VAR _Exits = [Attrition Count]
+			VAR _Total = [Total Employees]
+			RETURN
+			    DIVIDE ( _Exits, _Total, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 01. Core KPIs
+		lineageTag: 2d027403-7cb2-55c2-b40d-e464d98348ed
+
+	measure 'Retention Rate %' =
+			VAR _Active = [Active Employees]
+			VAR _Total = [Total Employees]
+			RETURN
+			    DIVIDE ( _Active, _Total, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 01. Core KPIs
+		lineageTag: 3022fbd1-bac2-5df9-99d8-49399998c65a
+
+	measure 'Share of Total Attrition %' =
+			VAR _CurrentExits = [Attrition Count]
+			VAR _AllExits =
+			    CALCULATE (
+			        [Attrition Count],
+			        ALLSELECTED ( Fact_HR_Attrition )
+			    )
+			RETURN
+			    DIVIDE ( _CurrentExits, _AllExits, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 01. Core KPIs
+		lineageTag: 2ad7518f-47d0-5d4b-b80c-4857b4907b81
+
+	measure 'Est. Attrition Cost (Tiered)' =
+			VAR _Cost =
+			    CALCULATE (
+			        SUM ( Fact_HR_Attrition[EstReplCostTiered] ),
+			        Fact_HR_Attrition[AttritionFlag] = 1
+			    )
+			RETURN
+			    COALESCE ( _Cost, 0 )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 01. Core KPIs
+		lineageTag: 57a9b0e5-4507-5822-a254-f047b69172a8
+
+	measure 'Est. Attrition Cost (Floor)' =
+			VAR _Cost =
+			    CALCULATE (
+			        SUM ( Fact_HR_Attrition[EstReplCostFloor] ),
+			        Fact_HR_Attrition[AttritionFlag] = 1
+			    )
+			RETURN
+			    COALESCE ( _Cost, 0 )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 01. Core KPIs
+		lineageTag: 0234d1d4-776a-52fc-823b-936f5ed89fa0
+
+	measure 'Regrettable Talent Exits' =
+			VAR _Exits =
+			    CALCULATE (
+			        [Attrition Count],
+			        Fact_HR_Attrition[IsHighTalent] = 1
+			    )
+			RETURN
+			    COALESCE ( _Exits, 0 )
+		formatString: #,0
+		displayFolder: 01. Core KPIs
+		lineageTag: 9f029b91-69c2-5571-b8f4-42bfe5fd35ce
+
+	measure 'Regrettable Talent Cost' =
+			VAR _Cost =
+			    CALCULATE (
+			        SUM ( Fact_HR_Attrition[EstReplCostTiered] ),
+			        Fact_HR_Attrition[AttritionFlag] = 1,
+			        Fact_HR_Attrition[IsHighTalent] = 1
+			    )
+			RETURN
+			    COALESCE ( _Cost, 0 )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 01. Core KPIs
+		lineageTag: 25752c89-81cc-55b0-84af-70a13f5e12a5
+
+	measure 'Regrettable Share of Cost %' =
+			VAR _RegCost = [Regrettable Talent Cost]
+			VAR _TotCost = [Est. Attrition Cost (Tiered)]
+			RETURN
+			    DIVIDE ( _RegCost, _TotCost, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 01. Core KPIs
+		lineageTag: 004794dc-3a00-5c6f-9f70-0c6450c70f16
+
+	measure 'Regrettable Share of Exits %' =
+			VAR _RegExits = [Regrettable Talent Exits]
+			VAR _TotExits = [Attrition Count]
+			RETURN
+			    DIVIDE ( _RegExits, _TotExits, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 01. Core KPIs
+		lineageTag: 12c6f87d-a66d-5835-aff3-590c084b82fa
+
+	measure 'Sub P1 Attrition Rate' =
+			VAR _Exits = [Attrition Count]
+			VAR _Total = [Total Employees]
+			RETURN
+			    FORMAT ( _Exits, "#,0" ) & " exits of " & FORMAT ( _Total, "#,0" ) & " total"
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: fabf66a7-ecef-50f9-afc0-03014c2612cc
+
+	measure 'Sub P1 Active Staff' =
+			VAR _Ret = [Retention Rate %]
+			RETURN
+			    FORMAT ( _Ret, "0.0%" ) & " current active retention"
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 8a355faa-ecda-5938-b0b1-11717bc3cba7
+
+	measure 'Sub P1 Est Cost' =
+			VAR _Floor = [Est. Attrition Cost (Floor)]
+			RETURN
+			    "Tiered SHRM · $" & FORMAT ( DIVIDE ( _Floor, 1000000 ), "0.00" ) & "M floor"
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 916a64f9-7764-5291-9cc9-29014c2d1dec
+
+	measure 'Sub P1 Regrettable Cost' =
+			VAR _Exits = [Regrettable Talent Exits]
+			VAR _ShareEx = [Regrettable Share of Exits %]
+			VAR _ShareCost = [Regrettable Share of Cost %]
+			RETURN
+			    FORMAT ( _Exits, "#,0" ) & " exits · " & FORMAT ( _ShareEx, "0.0%" ) & " exits · " & FORMAT ( _ShareCost, "0.0%" ) & " cost"
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: cda70498-51b9-5da9-a17c-b746774eaebe
+
+	measure 'Avg Monthly Income' =
+			VAR _Avg = AVERAGE ( Fact_HR_Attrition[MonthlyIncome] )
+			RETURN
+			    _Avg
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 02. Compensation & Pay Gap
+		lineageTag: 5b2d4392-2d59-5bcf-a074-dfcb25e97b43
+
+	measure 'Median Monthly Income' =
+			VAR _Med = MEDIAN ( Fact_HR_Attrition[MonthlyIncome] )
+			RETURN
+			    _Med
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 02. Compensation & Pay Gap
+		lineageTag: a9f5ad5c-7d44-5463-b486-92f1320ed917
+
+	measure 'Leaver Median Income' =
+			VAR _Med =
+			    CALCULATE (
+			        MEDIAN ( Fact_HR_Attrition[MonthlyIncome] ),
+			        Fact_HR_Attrition[AttritionFlag] = 1
+			    )
+			RETURN
+			    _Med
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 02. Compensation & Pay Gap
+		lineageTag: e8650fab-1ab3-5b70-823c-590dd67b8736
+
+	measure 'Active Median Income' =
+			VAR _Med =
+			    CALCULATE (
+			        MEDIAN ( Fact_HR_Attrition[MonthlyIncome] ),
+			        Fact_HR_Attrition[ActiveFlag] = 1
+			    )
+			RETURN
+			    _Med
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 02. Compensation & Pay Gap
+		lineageTag: 489ee20a-24fb-5b8f-be50-6d9485acf39a
+
+	measure 'Leaver vs Active Pay Gap %' =
+			VAR _Leaver = [Leaver Median Income]
+			VAR _Active = [Active Median Income]
+			RETURN
+			    DIVIDE ( _Leaver - _Active, _Active, BLANK () )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Compensation & Pay Gap
+		lineageTag: f46cb321-8b32-5251-844f-c06c93984b3c
+
+	measure 'Avg Salary Hike %' =
+			VAR _AvgHike = AVERAGE ( Fact_HR_Attrition[PercentSalaryHike] )
+			RETURN
+			    DIVIDE ( _AvgHike, 100, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 02. Compensation & Pay Gap
+		lineageTag: 65bbb434-0eed-5cc9-96f7-7404a9cdccd6
+
+	measure 'Role Pay Gap Color' =
+			VAR _Gap = [Leaver vs Active Pay Gap %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Gap ), "#94A3B8",
+			        _Gap > 0, "#0F9D80",
+			        _Gap <= -0.15, "#C82838",
+			        "#8A99AD"
+			    )
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 46a4b07b-7512-5107-9e80-796e32b23a93
+
+	measure 'Avg Tenure (Years)' =
+			VAR _Avg = AVERAGE ( Fact_HR_Attrition[YearsAtCompany] )
+			RETURN
+			    _Avg
+		formatString: 0.0
+		displayFolder: 03. Tenure & Experience
+		lineageTag: a04aefd9-3ac7-5d7f-b182-bd8659c991f7
+
+	measure 'Avg Years in Current Role' =
+			VAR _Avg = AVERAGE ( Fact_HR_Attrition[YearsInCurrentRole] )
+			RETURN
+			    _Avg
+		formatString: 0.0
+		displayFolder: 03. Tenure & Experience
+		lineageTag: 3aca6b77-0da1-5dd7-9321-92bec5cd28f6
+
+	measure 'Avg Years Since Promotion' =
+			VAR _Avg = AVERAGE ( Fact_HR_Attrition[YearsSinceLastPromotion] )
+			RETURN
+			    _Avg
+		formatString: 0.0
+		displayFolder: 03. Tenure & Experience
+		lineageTag: c1d98d56-3324-58f2-9dff-37e325490334
+
+	measure 'Early Tenure Attrition Rate % (0-1 Yr)' =
+			VAR _EarlyExits =
+			    CALCULATE (
+			        [Attrition Count],
+			        Fact_HR_Attrition[YearsAtCompany] <= 1
+			    )
+			VAR _EarlyTotal =
+			    CALCULATE (
+			        [Total Employees],
+			        Fact_HR_Attrition[YearsAtCompany] <= 1
+			    )
+			RETURN
+			    DIVIDE ( _EarlyExits, _EarlyTotal, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 03. Tenure & Experience
+		lineageTag: 4ee89eae-7d5d-55e6-802d-136e6e42345c
+
+	measure 'OverTime Attrition Rate %' =
+			VAR _OTExits =
+			    CALCULATE (
+			        [Attrition Count],
+			        Dim_WorkCondition[OverTime] = "Yes"
+			    )
+			VAR _OTTotal =
+			    CALCULATE (
+			        [Total Employees],
+			        Dim_WorkCondition[OverTime] = "Yes"
+			    )
+			RETURN
+			    DIVIDE ( _OTExits, _OTTotal, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04. Risk & Burnout Drivers
+		lineageTag: 9db67501-1fe2-5a61-870d-d497dc30abfa
+
+	measure 'No OverTime Attrition Rate %' =
+			VAR _NoOTExits =
+			    CALCULATE (
+			        [Attrition Count],
+			        Dim_WorkCondition[OverTime] = "No"
+			    )
+			VAR _NoOTTotal =
+			    CALCULATE (
+			        [Total Employees],
+			        Dim_WorkCondition[OverTime] = "No"
+			    )
+			RETURN
+			    DIVIDE ( _NoOTExits, _NoOTTotal, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04. Risk & Burnout Drivers
+		lineageTag: 8ea66751-dfad-51c5-ab68-f4fa05a888dc
+
+	measure 'OverTime Risk Multiplier' =
+			VAR _OTRate = [OverTime Attrition Rate %]
+			VAR _NoOTRate = [No OverTime Attrition Rate %]
+			RETURN
+			    DIVIDE ( _OTRate, _NoOTRate, BLANK () )
+		formatString: 0.0"x"
+		displayFolder: 04. Risk & Burnout Drivers
+		lineageTag: 6706917d-7f7a-5b3d-bfae-2afcf3aeef87
+
+	measure 'Toxic Triangle Headcount' =
+			VAR _Count =
+			    CALCULATE (
+			        [Total Employees],
+			        Fact_HR_Attrition[IsToxicTriangle] = 1
+			    )
+			RETURN
+			    COALESCE ( _Count, 0 )
+		formatString: #,0
+		displayFolder: 04. Risk & Burnout Drivers
+		lineageTag: e95e821e-1952-5c28-a21d-daf381c3590d
+
+	measure 'Toxic Triangle Attrition Rate %' =
+			VAR _Exits =
+			    CALCULATE (
+			        [Attrition Count],
+			        Fact_HR_Attrition[IsToxicTriangle] = 1
+			    )
+			VAR _Total = [Toxic Triangle Headcount]
+			RETURN
+			    DIVIDE ( _Exits, _Total, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04. Risk & Burnout Drivers
+		lineageTag: ab8a48fb-f06e-5fc5-8423-5daaaba99163
+
+	measure 'Toxic Triangle Share of Exits %' =
+			VAR _ToxicExits =
+			    CALCULATE (
+			        [Attrition Count],
+			        Fact_HR_Attrition[IsToxicTriangle] = 1
+			    )
+			VAR _AllExits = [Attrition Count]
+			RETURN
+			    DIVIDE ( _ToxicExits, _AllExits, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04. Risk & Burnout Drivers
+		lineageTag: 0de7b687-9d69-5234-b17f-c3ba1830a454
+
+	measure 'Frequent Travel + OT Attrition Rate %' =
+			VAR _Exits =
+			    CALCULATE (
+			        [Attrition Count],
+			        Dim_WorkCondition[BusinessTravel] = "Travel_Frequently",
+			        Dim_WorkCondition[OverTime] = "Yes"
+			    )
+			VAR _Total =
+			    CALCULATE (
+			        [Total Employees],
+			        Dim_WorkCondition[BusinessTravel] = "Travel_Frequently",
+			        Dim_WorkCondition[OverTime] = "Yes"
+			    )
+			RETURN
+			    DIVIDE ( _Exits, _Total, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04. Risk & Burnout Drivers
+		lineageTag: 5e1affe1-fb0d-508d-9d81-b4a559f68db7
+
+	measure 'Burnout Pillar Rate %' =
+			VAR _Exits = CALCULATE ( [Attrition Count], Fact_HR_Attrition[IsBurnoutPillar] = 1 )
+			VAR _Total = CALCULATE ( [Total Employees], Fact_HR_Attrition[IsBurnoutPillar] = 1 )
+			RETURN
+			    DIVIDE ( _Exits, _Total, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04. Risk & Burnout Drivers
+		lineageTag: b1057242-ece0-54ee-b69e-fa3c56bf0243
+
+	measure 'Sub P2 Burnout' =
+			VAR _RateIn = [Burnout Pillar Rate %]
+			VAR _RateOut =
+			    DIVIDE (
+			        CALCULATE ( [Attrition Count], Fact_HR_Attrition[IsBurnoutPillar] = 0 ),
+			        CALCULATE ( [Total Employees], Fact_HR_Attrition[IsBurnoutPillar] = 0 ),
+			        BLANK ()
+			    )
+			VAR _Lift = DIVIDE ( _RateIn, _RateOut, BLANK () )
+			VAR _Share = DIVIDE ( CALCULATE ( [Attrition Count], Fact_HR_Attrition[IsBurnoutPillar] = 1 ), [Attrition Count], 0 )
+			RETURN
+			    FORMAT ( _Lift, "0.0" ) & "x lift · " & FORMAT ( _Share, "0%" ) & " of exits"
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 7d048746-d540-5744-b9c6-670013676d28
+
+	measure 'Pay & Equity Pillar Rate %' =
+			VAR _Exits = CALCULATE ( [Attrition Count], Fact_HR_Attrition[IsPayEquityPillar] = 1 )
+			VAR _Total = CALCULATE ( [Total Employees], Fact_HR_Attrition[IsPayEquityPillar] = 1 )
+			RETURN
+			    DIVIDE ( _Exits, _Total, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04. Risk & Burnout Drivers
+		lineageTag: a17d3635-732f-532b-b43e-692cbbaa5c3d
+
+	measure 'Sub P2 Pay Equity' =
+			VAR _RateIn = [Pay & Equity Pillar Rate %]
+			VAR _RateOut =
+			    DIVIDE (
+			        CALCULATE ( [Attrition Count], Fact_HR_Attrition[IsPayEquityPillar] = 0 ),
+			        CALCULATE ( [Total Employees], Fact_HR_Attrition[IsPayEquityPillar] = 0 ),
+			        BLANK ()
+			    )
+			VAR _Lift = DIVIDE ( _RateIn, _RateOut, BLANK () )
+			VAR _Share = DIVIDE ( CALCULATE ( [Attrition Count], Fact_HR_Attrition[IsPayEquityPillar] = 1 ), [Attrition Count], 0 )
+			RETURN
+			    FORMAT ( _Lift, "0.0" ) & "x lift · " & FORMAT ( _Share, "0%" ) & " of exits"
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: a34fb1f9-1946-586f-810a-78c6e1c4f319
+
+	measure 'Culture Pillar Rate %' =
+			VAR _Exits = CALCULATE ( [Attrition Count], Fact_HR_Attrition[IsCulturePillar] = 1 )
+			VAR _Total = CALCULATE ( [Total Employees], Fact_HR_Attrition[IsCulturePillar] = 1 )
+			RETURN
+			    DIVIDE ( _Exits, _Total, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04. Risk & Burnout Drivers
+		lineageTag: 9d4dd9c0-cd7f-5f75-829d-e4316130ff67
+
+	measure 'Sub P2 Culture' =
+			VAR _RateIn = [Culture Pillar Rate %]
+			VAR _RateOut =
+			    DIVIDE (
+			        CALCULATE ( [Attrition Count], Fact_HR_Attrition[IsCulturePillar] = 0 ),
+			        CALCULATE ( [Total Employees], Fact_HR_Attrition[IsCulturePillar] = 0 ),
+			        BLANK ()
+			    )
+			VAR _Lift = DIVIDE ( _RateIn, _RateOut, BLANK () )
+			VAR _Share = DIVIDE ( CALCULATE ( [Attrition Count], Fact_HR_Attrition[IsCulturePillar] = 1 ), [Attrition Count], 0 )
+			RETURN
+			    FORMAT ( _Lift, "0.0" ) & "x lift · " & FORMAT ( _Share, "0%" ) & " of exits"
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 9f5380d8-a6e7-5ff3-ae61-17d1d10ddef3
+
+	measure 'Zero Training Rate %' =
+			VAR _Exits = CALCULATE ( [Attrition Count], Fact_HR_Attrition[IsZeroTraining] = 1 )
+			VAR _Total = CALCULATE ( [Total Employees], Fact_HR_Attrition[IsZeroTraining] = 1 )
+			RETURN
+			    DIVIDE ( _Exits, _Total, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04. Risk & Burnout Drivers
+		lineageTag: 1bb951a5-8994-59f3-b0db-965b7639394d
+
+	measure 'Sub P2 Zero Training' =
+			VAR _RateIn = [Zero Training Rate %]
+			VAR _RateOut =
+			    DIVIDE (
+			        CALCULATE ( [Attrition Count], Fact_HR_Attrition[IsZeroTraining] = 0 ),
+			        CALCULATE ( [Total Employees], Fact_HR_Attrition[IsZeroTraining] = 0 ),
+			        BLANK ()
+			    )
+			VAR _Lift = DIVIDE ( _RateIn, _RateOut, BLANK () )
+			VAR _N = CALCULATE ( [Total Employees], Fact_HR_Attrition[IsZeroTraining] = 1 )
+			VAR _Share = DIVIDE ( CALCULATE ( [Attrition Count], Fact_HR_Attrition[IsZeroTraining] = 1 ), [Attrition Count], 0 )
+			RETURN
+			    FORMAT ( _Lift, "0.0" ) & "x lift · " & FORMAT ( _Share, "0%" ) & " exits (n=" & FORMAT ( _N, "#,0" ) & ")"
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 2381bca9-4840-5fa2-a6e7-b39c99f6e5df
+
+	measure 'Regrettable Signal Count' =
+			VAR _Key = SELECTEDVALUE ( Dim_RegrettableSignal[SignalKey] )
+			VAR _Count =
+			    SWITCH (
+			        _Key,
+			        "PAID_AT_MEDIAN",
+			            CALCULATE (
+			                COUNTROWS ( Fact_HR_Attrition ),
+			                Fact_HR_Attrition[AttritionFlag] = 1,
+			                Fact_HR_Attrition[IsHighTalent] = 1,
+			                Fact_HR_Attrition[MonthlyIncome] >= Fact_HR_Attrition[RoleMedianIncome]
+			            ),
+			        "LOW_JOB_SAT",
+			            CALCULATE (
+			                [Attrition Count],
+			                Fact_HR_Attrition[IsHighTalent] = 1,
+			                Fact_HR_Attrition[JobSatisfaction] <= 2
+			            ),
+			        "OVERTIME_YES",
+			            CALCULATE (
+			                [Attrition Count],
+			                Fact_HR_Attrition[IsHighTalent] = 1,
+			                Dim_WorkCondition[OverTime] = "Yes"
+			            ),
+			        "LOW_ENV_SAT",
+			            CALCULATE (
+			                [Attrition Count],
+			                Fact_HR_Attrition[IsHighTalent] = 1,
+			                Fact_HR_Attrition[EnvironmentSatisfaction] <= 2
+			            ),
+			        "LOW_REL_SAT",
+			            CALCULATE (
+			                [Attrition Count],
+			                Fact_HR_Attrition[IsHighTalent] = 1,
+			                Fact_HR_Attrition[RelationshipSatisfaction] <= 2
+			            ),
+			        "NO_PROMO_3YR",
+			            CALCULATE (
+			                [Attrition Count],
+			                Fact_HR_Attrition[IsHighTalent] = 1,
+			                Fact_HR_Attrition[YearsSinceLastPromotion] >= 3
+			            ),
+			        BLANK ()
+			    )
+			RETURN
+			    COALESCE ( _Count, 0 )
+		formatString: #,0
+		displayFolder: 04. Risk & Burnout Drivers
+		lineageTag: 0cfe306a-6765-510c-8834-f018069fde40
+
+	measure 'Regrettable Signal Share %' =
+			VAR _Sig = [Regrettable Signal Count]
+			VAR _TotReg = [Regrettable Talent Exits]
+			RETURN
+			    DIVIDE ( _Sig, _TotReg, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04. Risk & Burnout Drivers
+		lineageTag: 45b30f96-33ca-5ab6-9d06-9e21930ad0c9
+
+	measure 'Regrettable Signal Color' =
+			VAR _Key = SELECTEDVALUE ( Dim_RegrettableSignal[SignalKey] )
+			RETURN
+			    SWITCH (
+			        _Key,
+			        "PAID_AT_MEDIAN", "#1B263B",
+			        "OVERTIME_YES", "#C82838",
+			        "LOW_JOB_SAT", "#C82838",
+			        "NO_PROMO_3YR", "#E59A1A",
+			        "#8A99AD"
+			    )
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: e473e562-54b3-5a5b-b2d3-60702fe51bab
+
+	measure 'Compounding Bar Color' =
+			VAR _Sort = SELECTEDVALUE ( Fact_HR_Attrition[CompoundingSort] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        _Sort = 1, "#0F9D80",
+			        _Sort <= 4, "#8A99AD",
+			        _Sort <= 6, "#E59A1A",
+			        "#C82838"
+			    )
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: e425c1b6-92b6-5782-9a1d-6ed6ae3be891
+
+	measure 'Burnout Matrix Bg Color' =
+			VAR _Rate = [Attrition Rate %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Rate ), "#FFFFFF",
+			        _Rate >= 0.40, "#C82838",
+			        _Rate >= 0.25, "#FDE2E4",
+			        _Rate >= 0.15, "#FEF3C7",
+			        _Rate >= 0.08, "#F1F5F9",
+			        "#E6F6F2"
+			    )
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 80bc3c26-1093-5f0a-a45f-896b175869f3
+
+	measure 'Burnout Matrix Font Color' =
+			VAR _Rate = [Attrition Rate %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Rate ), "#94A3B8",
+			        _Rate >= 0.40, "#FFFFFF",
+			        _Rate >= 0.25, "#B91C1C",
+			        _Rate >= 0.15, "#92400E",
+			        _Rate < 0.08, "#0F766E",
+			        "#1E293B"
+			    )
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 2357d71c-b588-5eb3-a941-64b3851793ca
+
+	measure 'Company Attrition Benchmark %' =
+			VAR _AllExits = CALCULATE ( [Attrition Count], ALL ( Fact_HR_Attrition ) )
+			VAR _AllEmp = CALCULATE ( [Total Employees], ALL ( Fact_HR_Attrition ) )
+			RETURN
+			    DIVIDE ( _AllExits, _AllEmp, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 05. Outliers & Benchmarks
+		lineageTag: 79b96411-c051-5e8b-8984-61f8efeba891
+
+	measure 'Variance vs Benchmark (pp)' =
+			VAR _CurrentRate = [Attrition Rate %]
+			VAR _Benchmark = [Company Attrition Benchmark %]
+			RETURN
+			    ( _CurrentRate - _Benchmark ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 05. Outliers & Benchmarks
+		lineageTag: 50b8c80a-45cc-552a-9fa3-4de57cd3ed6d
+
+	measure 'Job-Hopper Outlier Count' =
+			VAR _Count =
+			    CALCULATE (
+			        [Total Employees],
+			        Fact_HR_Attrition[IsJobHopperOutlier] = 1
+			    )
+			RETURN
+			    COALESCE ( _Count, 0 )
+		formatString: #,0
+		displayFolder: 05. Outliers & Benchmarks
+		lineageTag: c1599a0f-83df-5a4e-b7c6-e2ad47b95f50
+
+	measure 'Job-Hopper Attrition Rate %' =
+			VAR _Exits =
+			    CALCULATE (
+			        [Attrition Count],
+			        Fact_HR_Attrition[IsJobHopperOutlier] = 1
+			    )
+			VAR _Total = [Job-Hopper Outlier Count]
+			RETURN
+			    DIVIDE ( _Exits, _Total, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 05. Outliers & Benchmarks
+		lineageTag: 99ef6d14-fbb2-5f6b-8226-3b99847c111b
+
+	measure 'High-Earner Outlier Attrition Rate %' =
+			VAR _Exits =
+			    CALCULATE (
+			        [Attrition Count],
+			        Fact_HR_Attrition[IsHighEarnerOutlier] = 1
+			    )
+			VAR _Total =
+			    CALCULATE (
+			        [Total Employees],
+			        Fact_HR_Attrition[IsHighEarnerOutlier] = 1
+			    )
+			RETURN
+			    DIVIDE ( _Exits, _Total, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 05. Outliers & Benchmarks
+		lineageTag: 1ed7236b-4b96-563a-aca2-cb95d7ade913
+
+	measure 'L3 Sales Exec Attrition Rate %' =
+			VAR _Exits =
+			    CALCULATE (
+			        [Attrition Count],
+			        KEEPFILTERS ( Fact_HR_Attrition[JobLevel] = 3 ),
+			        KEEPFILTERS ( Dim_JobRole[JobRole] = "Sales Executive" )
+			    )
+			VAR _Total =
+			    CALCULATE (
+			        [Total Employees],
+			        KEEPFILTERS ( Fact_HR_Attrition[JobLevel] = 3 ),
+			        KEEPFILTERS ( Dim_JobRole[JobRole] = "Sales Executive" )
+			    )
+			RETURN
+			    DIVIDE ( _Exits, _Total, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 05. Outliers & Benchmarks
+		lineageTag: 9a1a3623-c93d-59a6-a10e-afc4790e302d
+
+	measure 'ML Promo Stagnation Weight' =
+			VAR _Weight =
+			    CALCULATE (
+			        MAX ( Dim_MLDrivers[StdCoef] ),
+			        Dim_MLDrivers[Feature] = "Years Since Last Promotion"
+			    )
+			RETURN
+			    _Weight
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 05. Outliers & Benchmarks
+		lineageTag: d11b3d1e-ed66-5171-8401-ebbc6d900a85
+
+	measure 'ML Driver Std Coef' =
+			VAR _Coef = SUM ( Dim_MLDrivers[StdCoef] )
+			RETURN
+			    _Coef
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 05. Outliers & Benchmarks
+		lineageTag: 04559c6a-8ce2-58d5-beb9-ccb071f6596f
+
+	measure 'ML Driver Color' =
+			VAR _Coef = [ML Driver Std Coef]
+			RETURN
+			    IF ( _Coef >= 0, "#C82838", "#0F9D80" )
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 24dffd3a-fbea-5a74-957d-3614b50f90de
+
+	measure 'Sub P3 Job Hoppers' =
+			VAR _Delta = ( [Job-Hopper Attrition Rate %] - [Company Attrition Benchmark %] ) * 100
+			VAR _N = [Job-Hopper Outlier Count]
+			RETURN
+			    "Over 1.0 firm/yr · " & FORMAT ( _Delta, "+0.0;-0.0;0.0" ) & "pp (n=" & FORMAT ( _N, "#,0" ) & ")"
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 0255e959-b302-5d2a-96fe-242bd6c97b78
+
+	measure 'Sub P3 High Earners' =
+			VAR _N = CALCULATE ( [Total Employees], Fact_HR_Attrition[IsHighEarnerOutlier] = 1 )
+			RETURN
+			    "Above $16.6k/mo · well retained (n=" & FORMAT ( _N, "#,0" ) & ")"
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 6ba57983-8b0e-534a-b2dc-f738f26cae69
+
+	measure 'Sub P3 L3 Sales Exec' =
+			VAR _L3Rate = DIVIDE ( CALCULATE ( [Attrition Count], Fact_HR_Attrition[JobLevel] = 3 ), CALCULATE ( [Total Employees], Fact_HR_Attrition[JobLevel] = 3 ), 0 )
+			VAR _L2Rate = DIVIDE ( CALCULATE ( [Attrition Count], Fact_HR_Attrition[JobLevel] = 2 ), CALCULATE ( [Total Employees], Fact_HR_Attrition[JobLevel] = 2 ), 0 )
+			RETURN
+			    "Drives L3 spike (" & FORMAT ( _L3Rate, "0.0%" ) & " vs L2 " & FORMAT ( _L2Rate, "0.0%" ) & ")"
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: f4840ae6-1a73-5633-8f53-9b3795879781
+
+	measure 'Sub P3 Promo Stagnation' =
+			VAR _Msg = "Per +3 yrs stuck · 2nd top risk driver"
+			RETURN
+			    _Msg
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 1d934b78-c33a-505c-87ca-c000f9f57ef3
+
+	measure 'Audit Headcount' =
+			VAR _Key = SELECTEDVALUE ( Dim_OutlierAudit[CohortKey] )
+			VAR _Val =
+			    SWITCH (
+			        _Key,
+			        "JOB_HOPPER", CALCULATE ( [Total Employees], KEEPFILTERS ( Fact_HR_Attrition[IsJobHopperOutlier] = 1 ) ),
+			        "L3_SALES_EXEC", CALCULATE ( [Total Employees], KEEPFILTERS ( Fact_HR_Attrition[JobLevel] = 3 ), KEEPFILTERS ( Dim_JobRole[JobRole] = "Sales Executive" ) ),
+			        "HIGH_EARNER", CALCULATE ( [Total Employees], KEEPFILTERS ( Fact_HR_Attrition[IsHighEarnerOutlier] = 1 ) ),
+			        "LONG_TENURE", CALCULATE ( [Total Employees], KEEPFILTERS ( Fact_HR_Attrition[IsLongTenureOutlier] = 1 ) ),
+			        "HIGH_HIKE", CALCULATE ( [Total Employees], KEEPFILTERS ( Fact_HR_Attrition[PercentSalaryHike] >= 20 ) ),
+			        "LOW_HIKE", CALCULATE ( [Total Employees], KEEPFILTERS ( Fact_HR_Attrition[PercentSalaryHike] <= 14 ) ),
+			        [Total Employees]
+			    )
+			RETURN
+			    COALESCE ( _Val, 0 )
+		formatString: #,0
+		displayFolder: 05. Outliers & Benchmarks
+		lineageTag: edeeff38-f58c-5151-b36a-dcab28f7cde3
+
+	measure 'Audit Exits' =
+			VAR _Key = SELECTEDVALUE ( Dim_OutlierAudit[CohortKey] )
+			VAR _Val =
+			    SWITCH (
+			        _Key,
+			        "JOB_HOPPER", CALCULATE ( [Attrition Count], KEEPFILTERS ( Fact_HR_Attrition[IsJobHopperOutlier] = 1 ) ),
+			        "L3_SALES_EXEC", CALCULATE ( [Attrition Count], KEEPFILTERS ( Fact_HR_Attrition[JobLevel] = 3 ), KEEPFILTERS ( Dim_JobRole[JobRole] = "Sales Executive" ) ),
+			        "HIGH_EARNER", CALCULATE ( [Attrition Count], KEEPFILTERS ( Fact_HR_Attrition[IsHighEarnerOutlier] = 1 ) ),
+			        "LONG_TENURE", CALCULATE ( [Attrition Count], KEEPFILTERS ( Fact_HR_Attrition[IsLongTenureOutlier] = 1 ) ),
+			        "HIGH_HIKE", CALCULATE ( [Attrition Count], KEEPFILTERS ( Fact_HR_Attrition[PercentSalaryHike] >= 20 ) ),
+			        "LOW_HIKE", CALCULATE ( [Attrition Count], KEEPFILTERS ( Fact_HR_Attrition[PercentSalaryHike] <= 14 ) ),
+			        [Attrition Count]
+			    )
+			RETURN
+			    COALESCE ( _Val, 0 )
+		formatString: #,0
+		displayFolder: 05. Outliers & Benchmarks
+		lineageTag: 23dafd43-c55c-5bda-aa19-688e45a90749
+
+	measure 'Audit Attrition Rate %' =
+			VAR _Ex = [Audit Exits]
+			VAR _Hc = [Audit Headcount]
+			RETURN
+			    DIVIDE ( _Ex, _Hc, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 05. Outliers & Benchmarks
+		lineageTag: 07685f9d-a217-5fd6-8d96-88481abfa457
+
+	measure 'Audit Variance vs Avg (pp)' =
+			VAR _Rate = [Audit Attrition Rate %]
+			VAR _Bench = [Company Attrition Benchmark %]
+			RETURN
+			    ( _Rate - _Bench ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 05. Outliers & Benchmarks
+		lineageTag: c4d4208e-1e5d-5768-bfdf-4d54b4327c82
+
+	measure 'Avg Work-Life Balance' =
+			VAR _Avg = AVERAGE ( Fact_HR_Attrition[WorkLifeBalance] )
+			RETURN
+			    _Avg
+		formatString: 0.00
+		displayFolder: 05. Outliers & Benchmarks
+		lineageTag: 038028f8-b158-5d9c-88d5-ed79bb7ded64
+
+	measure 'Avg Job Satisfaction' =
+			VAR _Avg = AVERAGE ( Fact_HR_Attrition[JobSatisfaction] )
+			RETURN
+			    _Avg
+		formatString: 0.00
+		displayFolder: 05. Outliers & Benchmarks
+		lineageTag: ec982b3f-a472-55a3-bb9f-f9964b33ba72
+
+	measure 'Avg Environment Satisfaction' =
+			VAR _Avg = AVERAGE ( Fact_HR_Attrition[EnvironmentSatisfaction] )
+			RETURN
+			    _Avg
+		formatString: 0.00
+		displayFolder: 05. Outliers & Benchmarks
+		lineageTag: f50adb11-d946-577e-b29b-28f99138db6b
+
+	measure 'Selected Retention Target %' =
+			VAR _Sel = SELECTEDVALUE ( Param_RetentionTarget[Retention Target %], 0.50 )
+			RETURN
+			    _Sel
+		formatString: 0%;-0%;0%
+		displayFolder: 06. ML Flight Risk & CFO ROI
+		lineageTag: ca35bdf0-a12d-502f-be12-e39bc0087a84
+
+	measure 'Active High-Risk Staff' =
+			VAR _Cnt =
+			    CALCULATE (
+			        [Active Employees],
+			        KEEPFILTERS ( Fact_HR_Attrition[ML_RiskTier] = "High Risk" )
+			    )
+			RETURN
+			    COALESCE ( _Cnt, 0 )
+		formatString: #,0
+		displayFolder: 06. ML Flight Risk & CFO ROI
+		lineageTag: ce910dfd-7b74-5465-85c1-7e6678e0884b
+
+	measure 'Active High-Risk High-Talent' =
+			VAR _Cnt =
+			    CALCULATE (
+			        [Active Employees],
+			        KEEPFILTERS ( Fact_HR_Attrition[ML_RiskTier] = "High Risk" ),
+			        KEEPFILTERS ( Fact_HR_Attrition[IsHighTalent] = 1 )
+			    )
+			RETURN
+			    COALESCE ( _Cnt, 0 )
+		formatString: #,0
+		displayFolder: 06. ML Flight Risk & CFO ROI
+		lineageTag: 8fcc8688-4ef9-5707-9d97-732f285a25ac
+
+	measure 'Active Actionable Staff' =
+			VAR _Cnt =
+			    CALCULATE (
+			        [Active Employees],
+			        KEEPFILTERS ( Fact_HR_Attrition[ML_RiskTier] IN { "High Risk", "Medium Risk" } )
+			    )
+			RETURN
+			    COALESCE ( _Cnt, 0 )
+		formatString: #,0
+		displayFolder: 06. ML Flight Risk & CFO ROI
+		lineageTag: c0ca65c2-16f4-5cda-ba75-34e208bfeee2
+
+	measure 'Active Expected Loss' =
+			VAR _Loss =
+			    CALCULATE (
+			        SUM ( Fact_HR_Attrition[ExpectedAttritionLoss] ),
+			        Fact_HR_Attrition[ActiveFlag] = 1
+			    )
+			RETURN
+			    IF ( _Loss > 0, _Loss, BLANK () )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 06. ML Flight Risk & CFO ROI
+		lineageTag: 0745a41b-01da-5ba8-91e5-2c7ab6ec6f48
+
+	measure 'Active Actionable Expected Loss' =
+			VAR _Loss =
+			    CALCULATE (
+			        SUM ( Fact_HR_Attrition[ExpectedAttritionLoss] ),
+			        Fact_HR_Attrition[ActiveFlag] = 1,
+			        KEEPFILTERS ( Fact_HR_Attrition[ML_RiskTier] IN { "High Risk", "Medium Risk" } )
+			    )
+			RETURN
+			    COALESCE ( _Loss, 0 )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 06. ML Flight Risk & CFO ROI
+		lineageTag: 585c7e16-63ba-5770-b82d-da30d41ea8e2
+
+	measure 'Active Actionable Gross Cost' =
+			VAR _Gross =
+			    CALCULATE (
+			        SUM ( Fact_HR_Attrition[EstReplCostTiered] ),
+			        Fact_HR_Attrition[ActiveFlag] = 1,
+			        KEEPFILTERS ( Fact_HR_Attrition[ML_RiskTier] IN { "High Risk", "Medium Risk" } )
+			    )
+			RETURN
+			    COALESCE ( _Gross, 0 )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 06. ML Flight Risk & CFO ROI
+		lineageTag: ea2855da-b6c2-59fe-ad10-b4d8f9fabc9f
+
+	measure 'Active High-Talent Expected Loss' =
+			VAR _Loss =
+			    CALCULATE (
+			        SUM ( Fact_HR_Attrition[ExpectedAttritionLoss] ),
+			        Fact_HR_Attrition[ActiveFlag] = 1,
+			        KEEPFILTERS ( Fact_HR_Attrition[ML_RiskTier] IN { "High Risk", "Medium Risk" } ),
+			        KEEPFILTERS ( Fact_HR_Attrition[IsHighTalent] = 1 )
+			    )
+			RETURN
+			    COALESCE ( _Loss, 0 )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 06. ML Flight Risk & CFO ROI
+		lineageTag: 2793419f-9690-59a9-92a9-4f5889eb398f
+
+	measure 'Projected Retention Savings' =
+			VAR _ActionableLoss = [Active Actionable Expected Loss]
+			VAR _TargetPct = [Selected Retention Target %]
+			RETURN
+			    _ActionableLoss * _TargetPct
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 06. ML Flight Risk & CFO ROI
+		lineageTag: e55328ee-1ae7-5c23-9abc-9ab969117d53
+
+	measure 'Avg Flight Risk Prob %' =
+			VAR _Prob = AVERAGE ( Fact_HR_Attrition[FlightRiskProb] )
+			RETURN
+			    _Prob
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 06. ML Flight Risk & CFO ROI
+		lineageTag: ea072da4-bb32-51de-a30f-fd0f51373db0
+
+	measure 'Active Avg Flight Risk Prob %' =
+			VAR _Prob =
+			    CALCULATE (
+			        AVERAGE ( Fact_HR_Attrition[FlightRiskProb] ),
+			        Fact_HR_Attrition[ActiveFlag] = 1
+			    )
+			RETURN
+			    _Prob
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 06. ML Flight Risk & CFO ROI
+		lineageTag: 6a715cc3-97df-579e-bfdb-2033e8c48d57
+
+	measure 'Sub P4 High Risk' =
+			VAR _HT = [Active High-Risk High-Talent]
+			VAR _Std = [Active High-Risk Staff] - _HT
+			RETURN
+			    FORMAT ( _HT, "#,0" ) & " High-Talent · " & FORMAT ( _Std, "#,0" ) & " Std · AUC 0.840"
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: c9be3587-9472-55e2-8d13-72c02df7e9ad
+
+	measure 'Sub P4 Actionable Loss' =
+			VAR _Cnt = [Active Actionable Staff]
+			VAR _Gross = [Active Actionable Gross Cost]
+			RETURN
+			    FORMAT ( _Cnt, "#,0" ) & " High+Med staff · $" & FORMAT ( DIVIDE ( _Gross, 1000000 ), "0.00" ) & "M gross"
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: df42c160-2059-526d-be5f-faa9663ce814
+
+	measure 'Sub P4 High Talent Loss' =
+			VAR _Cnt =
+			    CALCULATE (
+			        [Active Employees],
+			        KEEPFILTERS ( Fact_HR_Attrition[ML_RiskTier] IN { "High Risk", "Medium Risk" } ),
+			        KEEPFILTERS ( Fact_HR_Attrition[IsHighTalent] = 1 )
+			    )
+			VAR _Share = DIVIDE ( [Active High-Talent Expected Loss], [Active Actionable Expected Loss], 0 )
+			RETURN
+			    FORMAT ( _Cnt, "#,0" ) & " staff · " & FORMAT ( _Share, "0.0%" ) & " of actionable loss"
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: ed457528-193c-50f0-be91-2fe4bb1e7fc3
+
+	measure 'Sub P4 Projected Savings' =
+			VAR _Pct = [Selected Retention Target %]
+			RETURN
+			    "At " & FORMAT ( _Pct, "0%" ) & " retention capture target"
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 6e4e94b8-727c-5996-8629-b1f48e7119a8
+
+	measure 'Active At-Risk Share %' =
+			VAR _AtRisk = [Active Actionable Staff]
+			VAR _Active = [Active Employees]
+			RETURN
+			    DIVIDE ( _AtRisk, _Active, 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 06. ML Flight Risk & CFO ROI
+		lineageTag: 83c9cdbe-b26f-5d36-93ea-7a6df832e5a4
+
+	measure 'Gauge Min 0%' =
+			VAR _Min = 0
+			RETURN
+			    _Min
+		formatString: 0%
+		displayFolder: 06. ML Flight Risk & CFO ROI
+		lineageTag: 5f61ff33-4875-5846-8c8f-60c648a1f00b
+
+	measure 'Gauge Max 60%' =
+			VAR _Val = [Active At-Risk Share %]
+			VAR _Max = IF ( _Val > 0.60, 1.00, 0.60 )
+			RETURN
+			    _Max
+		formatString: 0%
+		displayFolder: 06. ML Flight Risk & CFO ROI
+		lineageTag: f16d043d-a336-59e1-97b2-3157eb22a79a
+
+	measure 'ML Risk Tier Color' =
+			VAR _Tier = SELECTEDVALUE ( Fact_HR_Attrition[ML_RiskTier] )
+			RETURN
+			    SWITCH (
+			        _Tier,
+			        "High Risk", "#C82838",
+			        "Medium Risk", "#E59A1A",
+			        "Low Risk", "#0F9D80",
+			        "#8A99AD"
+			    )
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 6955689e-96af-5ee5-bc66-d9c1131e44f8
+
+	measure 'JobLevel Spike Color' =
+			VAR _Lvl = SELECTEDVALUE ( Fact_HR_Attrition[JobLevel] )
+			RETURN
+			    SWITCH (
+			        _Lvl,
+			        1, "#C82838",
+			        3, "#E59A1A",
+			        "#8A99AD"
+			    )
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 17a71806-09ed-5e97-9c49-ee5ebcf763e3
+
+	measure 'Tenure Cliff Color' =
+			VAR _Sort = SELECTEDVALUE ( Dim_Employee[TenureBandSort] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        _Sort = 1, "#C82838",
+			        "#8A99AD"
+			    )
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 01439fc5-df6d-590a-ae33-51901a1284c7
+
+	measure 'SVG Watchlist Risk Pill' =
+			VAR _Prob = [Active Avg Flight Risk Prob %]
+			VAR _HasVal = NOT ISBLANK ( _Prob )
+			VAR _Clamped = MIN ( 1, MAX ( 0, _Prob ) )
+			VAR _BarW = SUBSTITUTE ( FORMAT ( MAX ( 4, _Clamped * 64 ), "0.0" ), ",", "." )
+			VAR _BarColor =
+			    SWITCH (
+			        TRUE (),
+			        _Prob >= 0.35, "rgb(200,40,56)",
+			        _Prob >= 0.15, "rgb(229,154,26)",
+			        "rgb(15,157,128)"
+			    )
+			VAR _BgPill =
+			    SWITCH (
+			        TRUE (),
+			        _Prob >= 0.35, "rgb(253,226,228)",
+			        _Prob >= 0.15, "rgb(254,243,199)",
+			        "rgb(230,246,242)"
+			    )
+			VAR _TxtColor =
+			    SWITCH (
+			        TRUE (),
+			        _Prob >= 0.35, "rgb(185,28,28)",
+			        _Prob >= 0.15, "rgb(146,64,14)",
+			        "rgb(15,118,110)"
+			    )
+			VAR _Tag =
+			    SWITCH (
+			        TRUE (),
+			        _Prob >= 0.35, "HIGH",
+			        _Prob >= 0.15, "MED",
+			        "LOW"
+			    )
+			VAR _Lbl = FORMAT ( _Prob, "0%" )
+			VAR _Svg =
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 156 26' preserveAspectRatio='xMinYMid meet'>" &
+			    "<rect x='2' y='9' width='64' height='8' rx='4' fill='rgb(226,232,240)'/>" &
+			    "<rect x='2' y='9' width='" & _BarW & "' height='8' rx='4' fill='" & _BarColor & "'/>" &
+			    "<rect x='74' y='4' width='78' height='18' rx='9' fill='" & _BgPill & "'/>" &
+			    "<text x='113' y='16.5' text-anchor='middle' font-family='Segoe UI' font-size='10' font-weight='700' fill='" & _TxtColor & "'>" & _Tag & " " & _Lbl & "</text>" &
+			    "</svg>"
+			RETURN
+			    IF ( _HasVal, _Svg, BLANK () )
+		displayFolder: 07. SVG Micro-Visuals
+		lineageTag: 222aa812-8b27-59ad-9569-8cd4a7df6155
+		dataCategory: ImageUrl
+
+	measure 'SVG Talent Pill' =
+			VAR _HasActive = NOT ISBLANK ( [Active Expected Loss] )
+			VAR _Tier = SELECTEDVALUE ( Dim_Employee[EmpTalentTier] )
+			VAR _IsHigh = _Tier = "High Talent"
+			VAR _Bg = IF ( _IsHigh, "rgb(226,232,240)", "rgb(241,245,249)" )
+			VAR _TxtColor = IF ( _IsHigh, "rgb(27,38,59)", "rgb(100,116,139)" )
+			VAR _Label = IF ( _IsHigh, "High Talent", "Standard" )
+			VAR _Svg =
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 24' preserveAspectRatio='xMinYMid meet'>" &
+			    "<rect x='2' y='3' width='90' height='18' rx='9' fill='" & _Bg & "'/>" &
+			    "<text x='47' y='15.5' text-anchor='middle' font-family='Segoe UI' font-size='9.5' font-weight='700' fill='" & _TxtColor & "'>" & _Label & "</text>" &
+			    "</svg>"
+			RETURN
+			    IF ( _HasActive && NOT ISBLANK ( _Tier ), _Svg, BLANK () )
+		displayFolder: 07. SVG Micro-Visuals
+		lineageTag: b8ed3192-5381-5c46-8608-7448548fc7c1
+		dataCategory: ImageUrl
+
+	measure 'SVG Audit Verdict Pill' =
+			VAR _Verdict = SELECTEDVALUE ( Dim_OutlierAudit[Verdict] )
+			VAR _Bg =
+			    SWITCH (
+			        _Verdict,
+			        "Flight Risk", "rgb(253,226,228)",
+			        "Well Retained", "rgb(230,246,242)",
+			        "Low Risk", "rgb(241,245,249)",
+			        "No Hike Impact", "rgb(254,243,199)",
+			        "rgb(241,245,249)"
+			    )
+			VAR _TxtColor =
+			    SWITCH (
+			        _Verdict,
+			        "Flight Risk", "rgb(185,28,28)",
+			        "Well Retained", "rgb(15,118,110)",
+			        "Low Risk", "rgb(51,65,85)",
+			        "No Hike Impact", "rgb(146,64,14)",
+			        "rgb(100,116,139)"
+			    )
+			VAR _Svg =
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 116 24' preserveAspectRatio='xMinYMid meet'>" &
+			    "<rect x='2' y='3' width='110' height='18' rx='9' fill='" & _Bg & "'/>" &
+			    "<text x='57' y='15.5' text-anchor='middle' font-family='Segoe UI' font-size='9.5' font-weight='700' fill='" & _TxtColor & "'>" & _Verdict & "</text>" &
+			    "</svg>"
+			RETURN
+			    IF ( NOT ISBLANK ( _Verdict ), _Svg, BLANK () )
+		displayFolder: 07. SVG Micro-Visuals
+		lineageTag: e1d84dd1-6aa4-5d72-b391-eef761e40e08
+		dataCategory: ImageUrl
+
+	measure 'Role Rate Bar Color' =
+			VAR _Rate = [Attrition Rate %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        _Rate >= 0.20, "#C82838",
+			        _Rate >= 0.161, "#E59A1A",
+			        "#8A99AD"
+			    )
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 4736a51f-6dcd-569f-9855-1ff7d8b98b45
+
+	measure 'OT Yes Bg Color' =
+			VAR _Rate = [OverTime Attrition Rate %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Rate ), "#FFFFFF",
+			        _Rate >= 0.40, "#C82838",
+			        _Rate >= 0.25, "#FDE2E4",
+			        _Rate >= 0.15, "#FEF3C7",
+			        _Rate >= 0.08, "#F1F5F9",
+			        "#E6F6F2"
+			    )
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: f8f83201-053a-55b9-abb1-d8c21dab665a
+
+	measure 'OT Yes Font Color' =
+			VAR _Rate = [OverTime Attrition Rate %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Rate ), "#94A3B8",
+			        _Rate >= 0.40, "#FFFFFF",
+			        _Rate >= 0.25, "#B91C1C",
+			        _Rate >= 0.15, "#92400E",
+			        _Rate < 0.08, "#0F766E",
+			        "#1E293B"
+			    )
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: ebf507dd-8022-5873-ba9d-67897be533b8
+
+	measure 'OT No Bg Color' =
+			VAR _Rate = [No OverTime Attrition Rate %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Rate ), "#FFFFFF",
+			        _Rate >= 0.30, "#FDE2E4",
+			        _Rate >= 0.15, "#FEF3C7",
+			        _Rate >= 0.08, "#F1F5F9",
+			        "#E6F6F2"
+			    )
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 99ff7c15-2c0c-5c04-97dc-94d8c6b73368
+
+	measure 'OT No Font Color' =
+			VAR _Rate = [No OverTime Attrition Rate %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Rate ), "#94A3B8",
+			        _Rate >= 0.30, "#B91C1C",
+			        _Rate >= 0.15, "#92400E",
+			        _Rate < 0.08, "#0F766E",
+			        "#1E293B"
+			    )
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: d7017fbf-7b22-5027-8836-7e0f5abdbbe0
+
+	measure 'OT Multiplier Font Color' =
+			VAR _Mult = [OverTime Risk Multiplier]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _Mult ), "#64748B",
+			        _Mult >= 2.5, "#C82838",
+			        _Mult >= 1.5, "#B45309",
+			        "#0F766E"
+			    )
+		displayFolder: 08. Dynamic Labels & Colors
+		lineageTag: 18680fbe-de40-56e2-adde-a1fee23b79ba
+
+	measure 'Driver Exit Odds Impact %' =
+			VAR _Coef = SELECTEDVALUE ( Dim_MLDrivers[StdCoef] )
+			VAR _OddsPct = IF ( NOT ISBLANK ( _Coef ), EXP ( _Coef ) - 1 )
+			RETURN
+			    _OddsPct
+		formatString: +0%;-0%;0%
+		displayFolder: 05. Outliers & Benchmarks
+		lineageTag: 7e84c5b2-9a14-4d3b-a211-94c8f10e2d63
+
+	measure 'Active Actionable Loss (Chart)' =
+			VAR _Loss =
+			    CALCULATE (
+			        SUM ( Fact_HR_Attrition[ExpectedAttritionLoss] ),
+			        Fact_HR_Attrition[ActiveFlag] = 1,
+			        KEEPFILTERS ( Fact_HR_Attrition[ML_RiskTier] IN { "High Risk", "Medium Risk" } )
+			    )
+			RETURN
+			    IF ( _Loss > 0, _Loss, BLANK () )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 06. ML Flight Risk & CFO ROI
+		lineageTag: 9f41b2c8-5e27-4a3d-8b10-3c6e2f7d1a44
+
+	measure 'Active Filter Scope' =
+			VAR _Dept = IF ( ISFILTERED ( Dim_Department[Department] ), "Dept: " & CONCATENATEX ( VALUES ( Dim_Department[Department] ), Dim_Department[Department], ", " ), BLANK () )
+			VAR _Role = IF ( ISFILTERED ( Dim_JobRole[JobRole] ), CONCATENATEX ( VALUES ( Dim_JobRole[JobRole] ), Dim_JobRole[JobRole], ", " ), BLANK () )
+			VAR _Lvl  = IF ( ISFILTERED ( Dim_Employee[JobLevelLabel] ), CONCATENATEX ( VALUES ( Dim_Employee[JobLevelLabel] ), Dim_Employee[JobLevelLabel], ", " ), BLANK () )
+			VAR _LvlN = IF ( NOT ISFILTERED ( Dim_Employee[JobLevelLabel] ) && ISFILTERED ( Fact_HR_Attrition[JobLevel] ), "Level " & CONCATENATEX ( VALUES ( Fact_HR_Attrition[JobLevel] ), Fact_HR_Attrition[JobLevel], ", " ), BLANK () )
+			VAR _OT   = IF ( ISFILTERED ( Dim_WorkCondition[OverTime] ), "OT: " & CONCATENATEX ( VALUES ( Dim_WorkCondition[OverTime] ), Dim_WorkCondition[OverTime], ", " ), BLANK () )
+			VAR _Trv  = IF ( ISFILTERED ( Dim_WorkCondition[BusinessTravelLabel] ), CONCATENATEX ( VALUES ( Dim_WorkCondition[BusinessTravelLabel] ), Dim_WorkCondition[BusinessTravelLabel], ", " ), BLANK () )
+			VAR _Ten  = IF ( ISFILTERED ( Dim_Employee[TenureBand] ), "Tenure: " & CONCATENATEX ( VALUES ( Dim_Employee[TenureBand] ), Dim_Employee[TenureBand], ", " ), BLANK () )
+			VAR _Reas = IF ( ISFILTERED ( Fact_HR_Attrition[PrimaryAttritionReason] ), CONCATENATEX ( VALUES ( Fact_HR_Attrition[PrimaryAttritionReason] ), Fact_HR_Attrition[PrimaryAttritionReason], ", " ), BLANK () )
+			VAR _Seg  = IF ( ISFILTERED ( Fact_HR_Attrition[CompoundingSegment] ), CONCATENATEX ( VALUES ( Fact_HR_Attrition[CompoundingSegment] ), Fact_HR_Attrition[CompoundingSegment], ", " ), BLANK () )
+			VAR _Risk = IF ( ISFILTERED ( Fact_HR_Attrition[ML_RiskTier] ), CONCATENATEX ( VALUES ( Fact_HR_Attrition[ML_RiskTier] ), Fact_HR_Attrition[ML_RiskTier], ", " ), BLANK () )
+			VAR _Tal  = IF ( ISFILTERED ( Fact_HR_Attrition[TalentTier] ), CONCATENATEX ( VALUES ( Fact_HR_Attrition[TalentTier] ), Fact_HR_Attrition[TalentTier], ", " ), BLANK () )
+			VAR _Joined =
+			    CONCATENATEX (
+			        FILTER (
+			            { _Dept, _Role, _Lvl, _LvlN, _OT, _Trv, _Ten, _Reas, _Seg, _Risk, _Tal },
+			            NOT ISBLANK ( [Value] )
+			        ),
+			        [Value],
+			        " · "
+			    )
+			RETURN
+			    IF ( LEN ( _Joined ) > 0, "Filtered: " & _Joined, "All Workforce" )
+		displayFolder: 09. Dynamic Subtitles
+		lineageTag: da45bb17-f0e6-51a9-8ffc-4d76b0d65b1d
+
+	measure 'KPI Panel P1 Rate' =
+			VAR _Val = FORMAT ( [Attrition Rate %], "0.0%", "en-US" )
+			VAR _Sub = [Sub P1 Attrition Rate]
+			RETURN
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='376' height='114' viewBox='0 0 376 114' font-family='Segoe UI, sans-serif'>" &
+			    "<rect x='0.5' y='0.5' width='375' height='113' rx='11' fill='rgb(255,255,255)' stroke='rgb(229,181,186)'/>" &
+			    "<rect x='1' y='10' width='4' height='94' rx='2' fill='rgb(200,40,56)'/><rect x='371' y='10' width='4' height='94' rx='2' fill='rgb(200,40,56)'/>" &
+			    "<text x='188' y='28' text-anchor='middle' fill='rgb(51,65,85)' font-size='12' font-weight='700'>Attrition Rate %</text>" &
+			    "<text x='188' y='71' text-anchor='middle' fill='rgb(200,40,56)' font-size='35' font-weight='700'>" & _Val & "</text>" &
+			    "<text x='188' y='96' text-anchor='middle' fill='rgb(100,116,139)' font-size='11.5' font-weight='400'>" & _Sub & "</text>" &
+			    "</svg>"
+		displayFolder: 10. KPI SVG Panels
+		lineageTag: bbc577a4-74c1-51c8-92ce-b6381bd6738f
+		dataCategory: ImageUrl
+
+	measure 'KPI Panel P1 Active' =
+			VAR _Val = FORMAT ( [Active Employees], "#,0", "en-US" )
+			VAR _Sub = [Sub P1 Active Staff]
+			RETURN
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='376' height='114' viewBox='0 0 376 114' font-family='Segoe UI, sans-serif'>" &
+			    "<rect x='0.5' y='0.5' width='375' height='113' rx='11' fill='rgb(255,255,255)' stroke='rgb(220,227,236)'/>" &
+			    "" &
+			    "<text x='188' y='28' text-anchor='middle' fill='rgb(51,65,85)' font-size='12' font-weight='700'>Active Employees</text>" &
+			    "<text x='188' y='71' text-anchor='middle' fill='rgb(15,23,42)' font-size='35' font-weight='700'>" & _Val & "</text>" &
+			    "<text x='188' y='96' text-anchor='middle' fill='rgb(100,116,139)' font-size='11.5' font-weight='400'>" & _Sub & "</text>" &
+			    "</svg>"
+		displayFolder: 10. KPI SVG Panels
+		lineageTag: 370f53eb-d523-5caa-8c94-4aba48e161f9
+		dataCategory: ImageUrl
+
+	measure 'KPI Panel P1 Cost' =
+			VAR _Val = "$" & FORMAT ( DIVIDE ( [Est. Attrition Cost (Tiered)], 1000000 ), "0.00", "en-US" ) & "M"
+			VAR _Sub = [Sub P1 Est Cost]
+			RETURN
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='376' height='114' viewBox='0 0 376 114' font-family='Segoe UI, sans-serif'>" &
+			    "<rect x='0.5' y='0.5' width='375' height='113' rx='11' fill='rgb(255,255,255)' stroke='rgb(220,227,236)'/>" &
+			    "" &
+			    "<text x='188' y='28' text-anchor='middle' fill='rgb(51,65,85)' font-size='12' font-weight='700'>Est. Attrition Cost ($)</text>" &
+			    "<text x='188' y='71' text-anchor='middle' fill='rgb(15,23,42)' font-size='35' font-weight='700'>" & _Val & "</text>" &
+			    "<text x='188' y='96' text-anchor='middle' fill='rgb(100,116,139)' font-size='11.5' font-weight='400'>" & _Sub & "</text>" &
+			    "</svg>"
+		displayFolder: 10. KPI SVG Panels
+		lineageTag: 7947ba46-32f5-57f6-a751-c9e3df993d04
+		dataCategory: ImageUrl
+
+	measure 'KPI Panel P1 Regrettable' =
+			VAR _Val = "$" & FORMAT ( DIVIDE ( [Regrettable Talent Cost], 1000000 ), "0.00", "en-US" ) & "M"
+			VAR _Sub = [Sub P1 Regrettable Cost]
+			RETURN
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='376' height='114' viewBox='0 0 376 114' font-family='Segoe UI, sans-serif'>" &
+			    "<rect x='0.5' y='0.5' width='375' height='113' rx='11' fill='rgb(255,255,255)' stroke='rgb(220,227,236)'/>" &
+			    "" &
+			    "<text x='188' y='28' text-anchor='middle' fill='rgb(51,65,85)' font-size='12' font-weight='700'>Regrettable Talent Cost ($)</text>" &
+			    "<text x='188' y='71' text-anchor='middle' fill='rgb(15,23,42)' font-size='35' font-weight='700'>" & _Val & "</text>" &
+			    "<text x='188' y='96' text-anchor='middle' fill='rgb(100,116,139)' font-size='11.5' font-weight='400'>" & _Sub & "</text>" &
+			    "</svg>"
+		displayFolder: 10. KPI SVG Panels
+		lineageTag: 56c526f9-1dca-5304-89f6-828ddeab1b38
+		dataCategory: ImageUrl
+
+	measure 'KPI Panel P2 Burnout' =
+			VAR _Val = FORMAT ( [Burnout Pillar Rate %], "0.0%", "en-US" )
+			VAR _Sub = [Sub P2 Burnout]
+			RETURN
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='376' height='114' viewBox='0 0 376 114' font-family='Segoe UI, sans-serif'>" &
+			    "<rect x='0.5' y='0.5' width='375' height='113' rx='11' fill='rgb(255,255,255)' stroke='rgb(229,181,186)'/>" &
+			    "<rect x='1' y='10' width='4' height='94' rx='2' fill='rgb(200,40,56)'/><rect x='371' y='10' width='4' height='94' rx='2' fill='rgb(200,40,56)'/>" &
+			    "<text x='188' y='28' text-anchor='middle' fill='rgb(51,65,85)' font-size='12' font-weight='700'>Workload &amp; Burnout Pillar</text>" &
+			    "<text x='188' y='71' text-anchor='middle' fill='rgb(200,40,56)' font-size='35' font-weight='700'>" & _Val & "</text>" &
+			    "<text x='188' y='96' text-anchor='middle' fill='rgb(100,116,139)' font-size='11.5' font-weight='400'>" & _Sub & "</text>" &
+			    "</svg>"
+		displayFolder: 10. KPI SVG Panels
+		lineageTag: fd2c5fad-562e-5d2d-9e7f-13abd03c1aae
+		dataCategory: ImageUrl
+
+	measure 'KPI Panel P2 PayEq' =
+			VAR _Val = FORMAT ( [Pay & Equity Pillar Rate %], "0.0%", "en-US" )
+			VAR _Sub = [Sub P2 Pay Equity]
+			RETURN
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='376' height='114' viewBox='0 0 376 114' font-family='Segoe UI, sans-serif'>" &
+			    "<rect x='0.5' y='0.5' width='375' height='113' rx='11' fill='rgb(255,255,255)' stroke='rgb(220,227,236)'/>" &
+			    "" &
+			    "<text x='188' y='28' text-anchor='middle' fill='rgb(51,65,85)' font-size='12' font-weight='700'>Pay &amp; Equity Gap Pillar</text>" &
+			    "<text x='188' y='71' text-anchor='middle' fill='rgb(15,23,42)' font-size='35' font-weight='700'>" & _Val & "</text>" &
+			    "<text x='188' y='96' text-anchor='middle' fill='rgb(100,116,139)' font-size='11.5' font-weight='400'>" & _Sub & "</text>" &
+			    "</svg>"
+		displayFolder: 10. KPI SVG Panels
+		lineageTag: 3eb41496-e199-545c-8f55-4c1a105a1e62
+		dataCategory: ImageUrl
+
+	measure 'KPI Panel P2 Culture' =
+			VAR _Val = FORMAT ( [Culture Pillar Rate %], "0.0%", "en-US" )
+			VAR _Sub = [Sub P2 Culture]
+			RETURN
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='376' height='114' viewBox='0 0 376 114' font-family='Segoe UI, sans-serif'>" &
+			    "<rect x='0.5' y='0.5' width='375' height='113' rx='11' fill='rgb(255,255,255)' stroke='rgb(220,227,236)'/>" &
+			    "" &
+			    "<text x='188' y='28' text-anchor='middle' fill='rgb(51,65,85)' font-size='12' font-weight='700'>Culture &amp; Engagement Pillar</text>" &
+			    "<text x='188' y='71' text-anchor='middle' fill='rgb(15,23,42)' font-size='35' font-weight='700'>" & _Val & "</text>" &
+			    "<text x='188' y='96' text-anchor='middle' fill='rgb(100,116,139)' font-size='11.5' font-weight='400'>" & _Sub & "</text>" &
+			    "</svg>"
+		displayFolder: 10. KPI SVG Panels
+		lineageTag: 0254c2b6-ea1d-5db4-a569-0e3222af38df
+		dataCategory: ImageUrl
+
+	measure 'KPI Panel P2 ZeroTrain' =
+			VAR _Val = FORMAT ( [Zero Training Rate %], "0.0%", "en-US" )
+			VAR _Sub = [Sub P2 Zero Training]
+			RETURN
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='376' height='114' viewBox='0 0 376 114' font-family='Segoe UI, sans-serif'>" &
+			    "<rect x='0.5' y='0.5' width='375' height='113' rx='11' fill='rgb(255,255,255)' stroke='rgb(220,227,236)'/>" &
+			    "" &
+			    "<text x='188' y='28' text-anchor='middle' fill='rgb(51,65,85)' font-size='12' font-weight='700'>Zero Training (L&amp;D Neglect)</text>" &
+			    "<text x='188' y='71' text-anchor='middle' fill='rgb(15,23,42)' font-size='35' font-weight='700'>" & _Val & "</text>" &
+			    "<text x='188' y='96' text-anchor='middle' fill='rgb(100,116,139)' font-size='11.5' font-weight='400'>" & _Sub & "</text>" &
+			    "</svg>"
+		displayFolder: 10. KPI SVG Panels
+		lineageTag: f23b3fcd-1325-5ce9-8758-efc6bf9d4507
+		dataCategory: ImageUrl
+
+	measure 'KPI Panel P3 JobHopper' =
+			VAR _Val = FORMAT ( [Job-Hopper Attrition Rate %], "0.0%", "en-US" )
+			VAR _Sub = [Sub P3 Job Hoppers]
+			RETURN
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='376' height='114' viewBox='0 0 376 114' font-family='Segoe UI, sans-serif'>" &
+			    "<rect x='0.5' y='0.5' width='375' height='113' rx='11' fill='rgb(255,255,255)' stroke='rgb(229,181,186)'/>" &
+			    "<rect x='1' y='10' width='4' height='94' rx='2' fill='rgb(200,40,56)'/><rect x='371' y='10' width='4' height='94' rx='2' fill='rgb(200,40,56)'/>" &
+			    "<text x='188' y='28' text-anchor='middle' fill='rgb(51,65,85)' font-size='12' font-weight='700'>Job-Hopper Outliers (&gt;1.0/yr)</text>" &
+			    "<text x='188' y='71' text-anchor='middle' fill='rgb(200,40,56)' font-size='35' font-weight='700'>" & _Val & "</text>" &
+			    "<text x='188' y='96' text-anchor='middle' fill='rgb(100,116,139)' font-size='11.5' font-weight='400'>" & _Sub & "</text>" &
+			    "</svg>"
+		displayFolder: 10. KPI SVG Panels
+		lineageTag: 3a19b2e7-b311-5f29-8c3e-fb25d93733f5
+		dataCategory: ImageUrl
+
+	measure 'KPI Panel P3 HighEarner' =
+			VAR _Val = FORMAT ( [High-Earner Outlier Attrition Rate %], "0.0%", "en-US" )
+			VAR _Sub = [Sub P3 High Earners]
+			RETURN
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='376' height='114' viewBox='0 0 376 114' font-family='Segoe UI, sans-serif'>" &
+			    "<rect x='0.5' y='0.5' width='375' height='113' rx='11' fill='rgb(255,255,255)' stroke='rgb(220,227,236)'/>" &
+			    "" &
+			    "<text x='188' y='28' text-anchor='middle' fill='rgb(51,65,85)' font-size='12' font-weight='700'>High-Earner Outliers (&gt;$16.6k)</text>" &
+			    "<text x='188' y='71' text-anchor='middle' fill='rgb(15,157,128)' font-size='35' font-weight='700'>" & _Val & "</text>" &
+			    "<text x='188' y='96' text-anchor='middle' fill='rgb(100,116,139)' font-size='11.5' font-weight='400'>" & _Sub & "</text>" &
+			    "</svg>"
+		displayFolder: 10. KPI SVG Panels
+		lineageTag: c7631d20-be71-56e3-b44a-056a97607bca
+		dataCategory: ImageUrl
+
+	measure 'KPI Panel P3 L3Sales' =
+			VAR _Val = FORMAT ( [L3 Sales Exec Attrition Rate %], "0.0%", "en-US" )
+			VAR _Sub = [Sub P3 L3 Sales Exec]
+			RETURN
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='376' height='114' viewBox='0 0 376 114' font-family='Segoe UI, sans-serif'>" &
+			    "<rect x='0.5' y='0.5' width='375' height='113' rx='11' fill='rgb(255,255,255)' stroke='rgb(220,227,236)'/>" &
+			    "" &
+			    "<text x='188' y='28' text-anchor='middle' fill='rgb(51,65,85)' font-size='12' font-weight='700'>L3 Sales Exec Anomaly</text>" &
+			    "<text x='188' y='71' text-anchor='middle' fill='rgb(15,23,42)' font-size='35' font-weight='700'>" & _Val & "</text>" &
+			    "<text x='188' y='96' text-anchor='middle' fill='rgb(100,116,139)' font-size='11.5' font-weight='400'>" & _Sub & "</text>" &
+			    "</svg>"
+		displayFolder: 10. KPI SVG Panels
+		lineageTag: cf4f3f01-3a97-5e0f-a048-ba17fc8c2044
+		dataCategory: ImageUrl
+
+	measure 'KPI Panel P3 PromoML' =
+			VAR _Val = FORMAT ( EXP ( [ML Promo Stagnation Weight] ) - 1, "+0%;-0%;0%", "en-US" )
+			VAR _Sub = [Sub P3 Promo Stagnation]
+			RETURN
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='376' height='114' viewBox='0 0 376 114' font-family='Segoe UI, sans-serif'>" &
+			    "<rect x='0.5' y='0.5' width='375' height='113' rx='11' fill='rgb(255,255,255)' stroke='rgb(220,227,236)'/>" &
+			    "" &
+			    "<text x='188' y='28' text-anchor='middle' fill='rgb(51,65,85)' font-size='12' font-weight='700'>Promo Lag Exit Odds</text>" &
+			    "<text x='188' y='71' text-anchor='middle' fill='rgb(15,23,42)' font-size='35' font-weight='700'>" & _Val & "</text>" &
+			    "<text x='188' y='96' text-anchor='middle' fill='rgb(100,116,139)' font-size='11.5' font-weight='400'>" & _Sub & "</text>" &
+			    "</svg>"
+		displayFolder: 10. KPI SVG Panels
+		lineageTag: aae45385-3290-5b76-a796-fe7a65137a96
+		dataCategory: ImageUrl
+
+	measure 'KPI Panel P4 HighRisk' =
+			VAR _Val = FORMAT ( [Active High-Risk Staff], "#,0", "en-US" )
+			VAR _Sub = [Sub P4 High Risk]
+			RETURN
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='376' height='114' viewBox='0 0 376 114' font-family='Segoe UI, sans-serif'>" &
+			    "<rect x='0.5' y='0.5' width='375' height='113' rx='11' fill='rgb(255,255,255)' stroke='rgb(229,181,186)'/>" &
+			    "<rect x='1' y='10' width='4' height='94' rx='2' fill='rgb(200,40,56)'/><rect x='371' y='10' width='4' height='94' rx='2' fill='rgb(200,40,56)'/>" &
+			    "<text x='188' y='28' text-anchor='middle' fill='rgb(51,65,85)' font-size='12' font-weight='700'>Active High-Risk Staff (Prob &gt;=35%)</text>" &
+			    "<text x='188' y='71' text-anchor='middle' fill='rgb(200,40,56)' font-size='35' font-weight='700'>" & _Val & "</text>" &
+			    "<text x='188' y='96' text-anchor='middle' fill='rgb(100,116,139)' font-size='11.5' font-weight='400'>" & _Sub & "</text>" &
+			    "</svg>"
+		displayFolder: 10. KPI SVG Panels
+		lineageTag: e321de7b-aa30-53e3-ba2d-30086e015be2
+		dataCategory: ImageUrl
+
+	measure 'KPI Panel P4 ExpLoss' =
+			VAR _Val = "$" & FORMAT ( DIVIDE ( [Active Actionable Expected Loss], 1000000 ), "0.00", "en-US" ) & "M"
+			VAR _Sub = [Sub P4 Actionable Loss]
+			RETURN
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='376' height='114' viewBox='0 0 376 114' font-family='Segoe UI, sans-serif'>" &
+			    "<rect x='0.5' y='0.5' width='375' height='113' rx='11' fill='rgb(255,255,255)' stroke='rgb(220,227,236)'/>" &
+			    "" &
+			    "<text x='188' y='28' text-anchor='middle' fill='rgb(51,65,85)' font-size='12' font-weight='700'>Actionable Expected Loss ($)</text>" &
+			    "<text x='188' y='71' text-anchor='middle' fill='rgb(15,23,42)' font-size='35' font-weight='700'>" & _Val & "</text>" &
+			    "<text x='188' y='96' text-anchor='middle' fill='rgb(100,116,139)' font-size='11.5' font-weight='400'>" & _Sub & "</text>" &
+			    "</svg>"
+		displayFolder: 10. KPI SVG Panels
+		lineageTag: e1641894-1d76-5570-bd30-476a08cf7b4e
+		dataCategory: ImageUrl
+
+	measure 'KPI Panel P4 HTLoss' =
+			VAR _Val = "$" & FORMAT ( DIVIDE ( [Active High-Talent Expected Loss], 1000000 ), "0.00", "en-US" ) & "M"
+			VAR _Sub = [Sub P4 High Talent Loss]
+			RETURN
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='376' height='114' viewBox='0 0 376 114' font-family='Segoe UI, sans-serif'>" &
+			    "<rect x='0.5' y='0.5' width='375' height='113' rx='11' fill='rgb(255,255,255)' stroke='rgb(220,227,236)'/>" &
+			    "" &
+			    "<text x='188' y='28' text-anchor='middle' fill='rgb(51,65,85)' font-size='12' font-weight='700'>High-Talent Expected Loss ($)</text>" &
+			    "<text x='188' y='71' text-anchor='middle' fill='rgb(15,23,42)' font-size='35' font-weight='700'>" & _Val & "</text>" &
+			    "<text x='188' y='96' text-anchor='middle' fill='rgb(100,116,139)' font-size='11.5' font-weight='400'>" & _Sub & "</text>" &
+			    "</svg>"
+		displayFolder: 10. KPI SVG Panels
+		lineageTag: c351508d-42c9-5cee-8aef-af3a20cb3f48
+		dataCategory: ImageUrl
+
+	measure 'KPI Panel P4 Savings' =
+			VAR _Val = "$" & FORMAT ( DIVIDE ( [Projected Retention Savings], 1000000 ), "0.00", "en-US" ) & "M"
+			VAR _Sub = [Sub P4 Projected Savings]
+			RETURN
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='376' height='114' viewBox='0 0 376 114' font-family='Segoe UI, sans-serif'>" &
+			    "<rect x='0.5' y='0.5' width='375' height='113' rx='11' fill='rgb(255,255,255)' stroke='rgb(191,230,220)'/>" &
+			    "<rect x='1' y='10' width='4' height='94' rx='2' fill='rgb(15,157,128)'/><rect x='371' y='10' width='4' height='94' rx='2' fill='rgb(15,157,128)'/>" &
+			    "<text x='188' y='28' text-anchor='middle' fill='rgb(15,118,110)' font-size='12' font-weight='700'>Projected Retention Savings ($)</text>" &
+			    "<text x='188' y='71' text-anchor='middle' fill='rgb(15,157,128)' font-size='35' font-weight='700'>" & _Val & "</text>" &
+			    "<text x='188' y='96' text-anchor='middle' fill='rgb(100,116,139)' font-size='11.5' font-weight='400'>" & _Sub & "</text>" &
+			    "</svg>"
+		displayFolder: 10. KPI SVG Panels
+		lineageTag: 4d6d93e0-6750-54d5-b402-a23ef91ba620
+		dataCategory: ImageUrl
+
+	measure 'Dyn Sub P1 Donut' =
+			VAR _Scope = [Active Filter Scope]
+			VAR _Cost = FORMAT ( DIVIDE ( [Est. Attrition Cost (Tiered)], 1000000 ), "0.00", "en-US" )
+			VAR _Exits = FORMAT ( [Attrition Count], "#,0", "en-US" )
+			RETURN
+			    _Scope & " · $" & _Cost & "M across " & _Exits & " exits (MECE 4-pillar split)"
+		displayFolder: 09. Dynamic Subtitles
+		lineageTag: 24db8c4a-8b93-5b9a-a3e0-82fe5a741939
+
+	measure 'Dyn Sub P1 DeptCombo' =
+			VAR _Scope = [Active Filter Scope]
+			VAR _Exits = FORMAT ( [Attrition Count], "#,0", "en-US" )
+			VAR _Rate = FORMAT ( [Attrition Rate %], "0.0%", "en-US" )
+			RETURN
+			    _Scope & " · " & _Exits & " total exits · " & _Rate & " overall rate (dashed line = 16.1% baseline)"
+		displayFolder: 09. Dynamic Subtitles
+		lineageTag: 970ebe50-3a45-52a9-8853-ee04a8abfbbf
+
+	measure 'Dyn Sub P1 JobRole' =
+			VAR _Scope = [Active Filter Scope]
+			VAR _Rate = FORMAT ( [Attrition Rate %], "0.0%", "en-US" )
+			VAR _HC = FORMAT ( [Total Employees], "#,0", "en-US" )
+			RETURN
+			    _Scope & " · n = " & _HC & " · Avg rate: " & _Rate & " (crimson >=20%, amber >=16.1%)"
+		displayFolder: 09. Dynamic Subtitles
+		lineageTag: 4d28ccca-765c-5823-8b51-b77417c45227
+
+	measure 'Dyn Sub P1 Tenure' =
+			VAR _Scope = [Active Filter Scope]
+			VAR _Early = FORMAT ( [Early Tenure Attrition Rate % (0-1 Yr)], "0.0%", "en-US" )
+			VAR _AvgT = FORMAT ( [Avg Tenure (Years)], "0.0", "en-US" )
+			RETURN
+			    _Scope & " · 0-1 yr rate: " & _Early & " · Avg tenure: " & _AvgT & " yrs"
+		displayFolder: 09. Dynamic Subtitles
+		lineageTag: 484e1969-b0ca-5af1-8f17-d5f123dc0f2f
+
+	measure 'Dyn Sub P2 Compounding' =
+			VAR _Scope = [Active Filter Scope]
+			VAR _Exits = FORMAT ( [Attrition Count], "#,0", "en-US" )
+			VAR _Rate = FORMAT ( [Attrition Rate %], "0.0%", "en-US" )
+			RETURN
+			    _Scope & " · " & _Exits & " exits (" & _Rate & ") across standalone vs. overlapping pillars"
+		displayFolder: 09. Dynamic Subtitles
+		lineageTag: 28812e37-484b-57e0-bcaa-82370ab0ae1a
+
+	measure 'Dyn Sub P2 BurnoutMatrix' =
+			VAR _Scope = [Active Filter Scope]
+			VAR _OT = FORMAT ( [OverTime Attrition Rate %], "0.0%", "en-US" )
+			VAR _NoOT = FORMAT ( [No OverTime Attrition Rate %], "0.0%", "en-US" )
+			VAR _Mult = FORMAT ( [OverTime Risk Multiplier], "0.0", "en-US" )
+			RETURN
+			    _Scope & " · OT Yes: " & _OT & " vs No: " & _NoOT & " (" & _Mult & "x risk)"
+		displayFolder: 09. Dynamic Subtitles
+		lineageTag: 239fd555-9702-5cff-a6ff-19dd1111837d
+
+	measure 'Dyn Sub P2 PayGap' =
+			VAR _Scope = [Active Filter Scope]
+			VAR _Gap = FORMAT ( [Leaver vs Active Pay Gap %], "+0.0%;-0.0%;0.0%", "en-US" )
+			VAR _MedL = FORMAT ( [Leaver Median Income], "$#,0", "en-US" )
+			VAR _MedA = FORMAT ( [Active Median Income], "$#,0", "en-US" )
+			RETURN
+			    _Scope & " · Overall gap: " & _Gap & " (Leaver " & _MedL & " vs Active " & _MedA & ")"
+		displayFolder: 09. Dynamic Subtitles
+		lineageTag: 267c66a0-2b5a-564a-bb8b-294f46e924d5
+
+	measure 'Dyn Sub P2 HighTalent' =
+			VAR _Scope = [Active Filter Scope]
+			VAR _RegEx = FORMAT ( [Regrettable Talent Exits], "#,0", "en-US" )
+			VAR _RegShare = FORMAT ( [Regrettable Share of Cost %], "0.0%", "en-US" )
+			RETURN
+			    _Scope & " · " & _RegEx & " High-Talent exits driving " & _RegShare & " of replacement cost"
+		displayFolder: 09. Dynamic Subtitles
+		lineageTag: 08651909-1db5-5a5a-b38d-ee8e3b8283ff
+
+	measure 'Dyn Sub P3 Scatter' =
+			VAR _Scope = [Active Filter Scope]
+			VAR _HC = FORMAT ( [Total Employees], "#,0", "en-US" )
+			VAR _HiRate = FORMAT ( [High-Earner Outlier Attrition Rate %], "0.0%", "en-US" )
+			RETURN
+			    _Scope & " · n = " & _HC & " · High-earner (>$16.6k) exit rate: " & _HiRate
+		displayFolder: 09. Dynamic Subtitles
+		lineageTag: fa743c1e-52e2-5b7d-9569-7336317a753e
+
+	measure 'Dyn Sub P3 MLDrivers' =
+			VAR _Scope = [Active Filter Scope]
+			RETURN
+			    _Scope & " · % change in exit odds per driver (red raises risk, teal protects)"
+		displayFolder: 09. Dynamic Subtitles
+		lineageTag: 0e910cd6-d722-58de-95c2-e105570ed950
+
+	measure 'Dyn Sub P3 JobLevel' =
+			VAR _Scope = [Active Filter Scope]
+			VAR _L3 = FORMAT ( [L3 Sales Exec Attrition Rate %], "0.0%", "en-US" )
+			VAR _Rate = FORMAT ( [Attrition Rate %], "0.0%", "en-US" )
+			RETURN
+			    _Scope & " · Overall: " & _Rate & " · L3 Sales Exec rate: " & _L3
+		displayFolder: 09. Dynamic Subtitles
+		lineageTag: 05a62a0e-dfc2-514f-b400-bdf4433fb3db
+
+	measure 'Dyn Sub P3 Audit' =
+			VAR _Scope = [Active Filter Scope]
+			VAR _Hike = FORMAT ( [Avg Salary Hike %], "0.0%", "en-US" )
+			RETURN
+			    _Scope & " · Avg annual hike: " & _Hike & " · Dynamic Tukey 1.5x IQR cohort check"
+		displayFolder: 09. Dynamic Subtitles
+		lineageTag: 3699708c-f9b4-55c6-b259-b3f7b15b6951
+
+	measure 'Dyn Sub P4 Gauge' =
+			VAR _Scope = [Active Filter Scope]
+			VAR _AtRisk = FORMAT ( [Active Actionable Staff], "#,0", "en-US" )
+			VAR _Act = FORMAT ( [Active Employees], "#,0", "en-US" )
+			RETURN
+			    _Scope & " · " & _AtRisk & " of " & _Act & " active staff at >=15% risk"
+		displayFolder: 09. Dynamic Subtitles
+		lineageTag: c1b993fa-218c-5df5-8d3f-d2170bade03e
+
+	measure 'Dyn Sub P4 Calibration' =
+			VAR _Scope = [Active Filter Scope]
+			VAR _Rate = FORMAT ( [Attrition Rate %], "0.0%", "en-US" )
+			RETURN
+			    _Scope & " · Historical exit rate (AUC 0.840) · Avg: " & _Rate
+		displayFolder: 09. Dynamic Subtitles
+		lineageTag: 33221db0-7915-58cf-8a45-b8e62c321336
+
+	measure 'Dyn Sub P4 ExpLossRole' =
+			VAR _Scope = [Active Filter Scope]
+			VAR _Loss = FORMAT ( DIVIDE ( [Active Actionable Expected Loss], 1000000 ), "0.00", "en-US" )
+			VAR _HT = FORMAT ( DIVIDE ( [Active High-Talent Expected Loss], 1000000 ), "0.00", "en-US" )
+			RETURN
+			    _Scope & " · Actionable loss: $" & _Loss & "M (High-Talent: $" & _HT & "M)"
+		displayFolder: 09. Dynamic Subtitles
+		lineageTag: 437c6625-f314-532d-9c73-7f4606da4507
+
+	measure 'Dyn Sub P4 Watchlist' =
+			VAR _Scope = [Active Filter Scope]
+			VAR _Act = FORMAT ( [Active Employees], "#,0", "en-US" )
+			VAR _Hi = FORMAT ( [Active High-Risk Staff], "#,0", "en-US" )
+			VAR _Sav = FORMAT ( DIVIDE ( [Projected Retention Savings], 1000000 ), "0.00", "en-US" )
+			VAR _Tgt = FORMAT ( [Selected Retention Target %], "0%", "en-US" )
+			RETURN
+			    _Scope & " · " & _Act & " active (" & _Hi & " high-risk) · Savings @" & _Tgt & ": $" & _Sav & "M"
+		displayFolder: 09. Dynamic Subtitles
+		lineageTag: a36b93ec-6282-5803-a3a2-e4806d0a1ccb
+
+	column _Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 50000000-0000-4000-8000-000000000099
+		summarizeBy: none
+		sourceColumn: _Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [_Placeholder = nullable text], {})
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

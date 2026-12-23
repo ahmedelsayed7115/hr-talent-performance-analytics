@@ -1,45 +1,8 @@
-# Python
 __pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-.venv
-env/
-venv/
-ENV/
-
-# Jupyter Notebook
-.ipynb_checkpoints
-
-# Power BI / Excel temporary & lock files
-~$*
-*.tmp
-*.temp
-*v[0-9]*.pbix
-archive/
-
-# Operating System
-Thumbs.db
-Desktop.ini
+*.pyc
 .DS_Store
-
-# IDEs
-.vscode/
-.idea/
-
+Thumbs.db
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+Ahmed_Abdelhamid_Elsayed_Data_Analyst_CV.*
+HR_Executive_Dashboard_v4.pbix

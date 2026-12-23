@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p1_JobLevel_Popup",
+  "position": {
+    "x": 1068,
+    "y": 68,
+    "z": 16000,
+    "width": 224,
+    "height": 245,
+    "tabOrder": 16000
+  },
+  "visualGroup": {
+    "displayName": "JobLevel_Popup",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

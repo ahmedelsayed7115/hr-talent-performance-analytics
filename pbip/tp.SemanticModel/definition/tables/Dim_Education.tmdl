@@ -1,0 +1,54 @@
+table Dim_Education
+	lineageTag: 20000000-0000-4000-8000-000000000020
+
+	column EducationKey
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 20000000-0000-4000-8000-000000000021
+		summarizeBy: none
+		sourceColumn: EducationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 20000000-0000-4000-8000-000000000022
+		summarizeBy: none
+		sourceColumn: Education
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationLabel
+		dataType: string
+		lineageTag: 20000000-0000-4000-8000-000000000023
+		summarizeBy: none
+		sourceColumn: EducationLabel
+		sortByColumn: EducationLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationField
+		dataType: string
+		lineageTag: 20000000-0000-4000-8000-000000000024
+		summarizeBy: none
+		sourceColumn: EducationField
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Education = m
+		mode: import
+		source =
+				let
+				    Source = stg_HR_Raw,
+				    SelectedCols = Table.SelectColumns(Source, {"EducationKey", "Education", "EducationField"}),
+				    DistinctRows = Table.Distinct(SelectedCols),
+				    AddedLabel = Table.AddColumn(DistinctRows, "EducationLabel", each if [Education] = 1 then "Below College" else if [Education] = 2 then "College" else if [Education] = 3 then "Bachelor" else if [Education] = 4 then "Master" else "Doctor", type text)
+				in
+				    AddedLabel
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

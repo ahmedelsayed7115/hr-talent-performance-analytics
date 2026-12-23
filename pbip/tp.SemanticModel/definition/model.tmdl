@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["FilePath","stg_HR_Raw","Fact_HR_Attrition","Dim_Department","Dim_JobRole","Dim_Employee","Dim_Education","Dim_WorkCondition","Dim_MLDrivers","Dim_RegrettableSignal","Dim_OutlierAudit","_Measures"]
+
+ref table Fact_HR_Attrition
+ref table Dim_Department
+ref table Dim_JobRole
+ref table Dim_Employee
+ref table Dim_Education
+ref table Dim_WorkCondition
+ref table Dim_MLDrivers
+ref table Dim_RegrettableSignal
+ref table Dim_OutlierAudit
+ref table Param_RetentionTarget
+ref table _Measures
+
+ref cultureInfo en-US
+

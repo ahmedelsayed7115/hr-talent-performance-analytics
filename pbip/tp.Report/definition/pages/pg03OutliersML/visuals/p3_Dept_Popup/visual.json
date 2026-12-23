@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p3_Dept_Popup",
+  "position": {
+    "x": 936,
+    "y": 68,
+    "z": 15000,
+    "width": 236,
+    "height": 195,
+    "tabOrder": 15000
+  },
+  "visualGroup": {
+    "displayName": "Dept_Popup",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

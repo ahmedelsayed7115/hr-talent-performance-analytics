@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 420,
+            "y": 240
+          },
+          "nodeIndex": "Fact_HR_Attrition",
+          "nodeLineageTag": "30000000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 340,
+            "width": 250
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 60,
+            "y": 40
+          },
+          "nodeIndex": "Dim_Department",
+          "nodeLineageTag": "20000000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 140,
+            "width": 220
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 60,
+            "y": 230
+          },
+          "nodeIndex": "Dim_JobRole",
+          "nodeLineageTag": "20000000-0000-4000-8000-000000000010",
+          "size": {
+            "height": 150,
+            "width": 220
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 60,
+            "y": 430
+          },
+          "nodeIndex": "Dim_Education",
+          "nodeLineageTag": "20000000-0000-4000-8000-000000000020",
+          "size": {
+            "height": 170,
+            "width": 220
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 780,
+            "y": 40
+          },
+          "nodeIndex": "Dim_WorkCondition",
+          "nodeLineageTag": "20000000-0000-4000-8000-000000000030",
+          "size": {
+            "height": 200,
+            "width": 230
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 780,
+            "y": 300
+          },
+          "nodeIndex": "Dim_Employee",
+          "nodeLineageTag": "20000000-0000-4000-8000-000000000040",
+          "size": {
+            "height": 290,
+            "width": 230
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1080,
+            "y": 40
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "50000000-0000-4000-8000-000000000001",
+          "size": {
+            "height": 240,
+            "width": 220
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1080,
+            "y": 310
+          },
+          "nodeIndex": "Param_RetentionTarget",
+          "nodeLineageTag": "a43aa6c8-2d5a-5c2d-a851-93e4e42a1a9e",
+          "size": {
+            "height": 110,
+            "width": 220
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 420,
+            "y": 620
+          },
+          "nodeIndex": "Dim_MLDrivers",
+          "nodeLineageTag": "59934999-1c87-590b-80be-b14cb4a0a877",
+          "size": {
+            "height": 150,
+            "width": 220
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 680,
+            "y": 620
+          },
+          "nodeIndex": "Dim_RegrettableSignal",
+          "nodeLineageTag": "1f56492b-c691-5f85-9b3f-aaa616bb7c92",
+          "size": {
+            "height": 140,
+            "width": 220
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 940,
+            "y": 620
+          },
+          "nodeIndex": "Dim_OutlierAudit",
+          "nodeLineageTag": "2f24e3d2-002c-5929-8702-cb9c4d312db7",
+          "size": {
+            "height": 150,
+            "width": 220
+          },
+          "zIndex": 11
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 85,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

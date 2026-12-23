@@ -1,0 +1,36 @@
+table Dim_Department
+	lineageTag: 20000000-0000-4000-8000-000000000001
+
+	column Department
+		dataType: string
+		isKey
+		lineageTag: 20000000-0000-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentShort
+		dataType: string
+		lineageTag: 20000000-0000-4000-8000-000000000003
+		summarizeBy: none
+		sourceColumn: DepartmentShort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Department = m
+		mode: import
+		source =
+				let
+				    Source = stg_HR_Raw,
+				    SelectedCols = Table.SelectColumns(Source, {"Department"}),
+				    DistinctRows = Table.Distinct(SelectedCols),
+				    Sorted = Table.Sort(DistinctRows, {{"Department", Order.Ascending}}),
+				    AddedShort = Table.AddColumn(Sorted, "DepartmentShort", each if [Department] = "Research & Development" then "R&D" else if [Department] = "Human Resources" then "HR" else [Department], type text)
+				in
+				    AddedShort
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,132 +1,74 @@
-# Enterprise HR Performance & Talent Intelligence Suite
+# Enterprise HR Attrition & Flight-Risk Intelligence
 
-[![Power BI](https://img.shields.io/badge/Power_BI-Desktop_2026-F2C811?logo=powerbi&logoColor=black)](HR_Executive_Dashboard.pbix)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](performance_analytics.py)
-[![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.3%2B-F7931E?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
-[![Status](https://img.shields.io/badge/Status-Executive_Ready-success)]()
+[![Live Showcase](https://img.shields.io/badge/Live%20Showcase-GitHub%20Pages-3F72AF?style=for-the-badge&logo=githubpages&logoColor=white)](https://ahmedelsayed7115.github.io/hr-talent-performance-analytics/)
+[![Power BI](https://img.shields.io/badge/Power%20BI-PBIP%20%2B%20PBIX-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](HR_Attrition_Executive_Dashboard.pbix)
+[![Python ML](https://img.shields.io/badge/Python-0.8395%20ROC--AUC-3776AB?style=for-the-badge&logo=python&logoColor=white)](ml/train_flight_risk_model.py)
+[![SQL](https://img.shields.io/badge/SQL-Attrition%20Audit-0EA5E9?style=for-the-badge&logo=postgresql&logoColor=white)](sql/hr_attrition_analysis.sql)
 
-An executive-grade **People Analytics, Compensation Equity & Predictive Retention Intelligence** system combining an automated Python machine learning pipeline with an interactive 3-page Power BI dashboard.
+> **End-to-end People Analytics & Predictive Retention Suite** — diagnosing **$10.57M** in tiered replacement cost (**$7.17M** regrettable High-Talent loss) across **1,470** employees (`237` exits, `16.1%` baseline attrition), powered by an **11-table Star Schema**, **134 `VAR`/`RETURN` DAX measures**, a **pure-Python 5-fold cross-validated L2 Logistic Regression flight-risk model (`0.8395 ROC-AUC`)** embedded directly in Power Query M, and an interactive **What-If ROI simulator** projecting **$1.75M** in annual retention savings.
 
-Designed to diagnose enterprise attrition drivers, audit pay-for-performance meritocracy, calculate the true financial drain of regrettable talent turnover using SHRM replacement modeling, and proactively triage flight risks before resignations occur.
-
----
-
-## 📊 Core Deliverables & Repository Structure
-
-```
-├── HR_Executive_Dashboard.pbix       # Production Power BI Dashboard (3-page HD interactive app)
-├── performance_analytics.py         # Complete Python ML & Analytics pipeline
-├── enriched_hr_performance_data.csv # Enriched dataset (1,470 records with engineered features)
-└── README.md                        # Portfolio documentation & executive summary
-```
-
-| Deliverable | Description |
-| :--- | :--- |
-| **Power BI Dashboard** (`HR_Executive_Dashboard.pbix`) | 3-page interactive `1920×1080` executive report with left-sidebar app rail (`01`, `02`, `03`), hover-glow KPI cards, burnout quadrant, and AI Decomposition Tree. |
-| **Python ML Pipeline** (`performance_analytics.py`) | Feature engineering (`CompaRatio`, `BurnoutIndex`, SHRM replacement cost), 5-fold out-of-fold flight-risk scoring (`RandomForestClassifier` + `LogisticRegression` baseline), and 9-Box Talent Matrix. |
-| **Enriched Dataset** (`enriched_hr_performance_data.csv`) | The clean enterprise dataset with all engineered features, risk scores, and compensation bands. |
-| **Executive Documentation** (`README.md`) | Complete business findings, DAX measures overview, methodology, and instructions for reproducing. |
+🌐 **[Explore the Live Interactive Showcase →](https://ahmedelsayed7115.github.io/hr-talent-performance-analytics/)**
 
 ---
 
-## 🎯 Headline Executive Findings
+## Executive Findings (`n = 1,470` | `237` Exits | `1,233` Active)
 
-| Strategic Metric | Value | Diagnostic Assessment |
-| :--- | :---: | :--- |
-| **Total Workforce** | **1,470** (`1,233` Active) | 83.9% active retention across R&D, Sales, and HR |
-| **Enterprise Turnover Rate** | **16.12%** (`237` exits) | Outpaces tech/life-sciences industry benchmarks (10%–12%) |
-| **Total Replacement Cost Drain** | **\$12,327,384** | Cumulative SHRM-modeled replacement cost (\$52,014 average per exit) |
-| **Regrettable Turnover Share** | **52.40%** (\$6.46M) | Over half of financial loss stems from the 36.71% (87 exits) of key/top talent |
-| **Top-Performer Base Pay Lag** | **-\$188.50 / mo** | Rating 4 median (\$4,777) lags Rating 3 (\$4,966) due to earlier-tenure band entry |
-| **Within-Band Compa-Ratio Parity** | **1.01** vs. **1.03** | **Zero Merit Premium:** Top performers sit at peer median despite +7.85% higher hikes |
-| **Top Talent Retention Advantage** | **-0.29%** (`-0.3%`) | Rating 4 attrition (**16.37%**) is identical to/slightly exceeds Rating 3 (**16.08%**) |
-| **Underpaid Top Talent (`<0.85` CR)**| **30 Personnel** | Paid **25.5% below role median** (`0.745` avg CR); **\$1,577,340** replacement risk |
-| **Recalibration Budget Required** | **\$400,968 / yr** | **3.93× Direct ROI** in avoided turnover replacement exposure |
-| **Active Rating 4 Flight Exposure** | **\$684,780** | 15 active top performers in Critical/Moderate flight-risk quadrants |
-| **Predictive Model Discrimination** | **0.814 ROC-AUC** | 5-fold out-of-fold cross-validated Random Forest (0.837 Linear baseline) |
+| KPI / Diagnostic | Verified Result | Business Impact |
+| :--- | :--- | :--- |
+| **Baseline Attrition & Tiered Cost** | **16.1%** (`237` exits) · **$10.57M** | Tiered SHRM replacement model (`0.5×` L1–2, `1.0×` L3, `1.5×` L4–5 annual salary) |
+| **Regrettable High-Talent Loss** | **$7.17M** (`67.8%` of total cost) | Performance Rating 4 or Job Level 3+ exits drive over two-thirds of financial damage |
+| **Compounding MECE Risk Pillars** | **3.6% → 65.9%** (`18.3×` escalation) | Employees hit by Burnout + Pay/Equity + Culture churn at `65.9%` (`54/82`) vs. `3.6%` (`9/249`) baseline |
+| **OverTime Burnout Multiplier** | **2.9× overall** (`66.7%` Sales Reps · `11.1×` Managers) | OverTime is the #1 independent ML predictor (`+0.710` standardized beta) |
+| **Early-Tenure Cliff & Salary Hike Mirage** | **34.9%** in Year 0–1 · **16.4%** on `≥20%` hikes | Year 0–1 churn is `2.2×` baseline; `≥20%` hikes retain no better than `11–14%` (`16.1%`) |
+| **5-Fold CV Flight-Risk Model** | **0.8395 ROC-AUC** · **53.6% Top-15% Recall** | Monotonic OOF calibration: `61.0%` High / `19.5%` Medium / `5.4%` Low |
+| **Active Actionable Exposure & ROI** | **336** active staff (`$3.51M` Expected Loss) | `74` High-Risk + `262` Medium-Risk (`75` High-Talent = `$1.75M`); **$1.75M** savings at 50% What-If target |
 
 ---
 
-## 🖥️ Power BI Executive Dashboard Architecture
+## 4-Page Power BI Executive Suite (`HR_Attrition_Executive_Dashboard.pbix` + `pbip/`)
 
-The dashboard ([`HR_Executive_Dashboard.pbix`](HR_Executive_Dashboard.pbix)) is built on a **1920×1080 Full HD canvas** with a custom **Left App-Bar Navigation Rail** (`01`, `02`, `03`), interactive hover-glow overlays, and responsive cross-filtering.
+1. **HR | Overview** — Baseline KPIs (`16.1%` attrition, `$10.57M` tiered cost, `$7.17M` High-Talent loss), MECE 4-pillar cost donut (`Workload & Burnout 36.9%`, `Culture 27.6%`, `Pay/Equity 25.6%`), Department volume vs. rate combo (`R&D: 133`, `Sales: 92`, `HR: 12`), Job Role churn ranking, and Year 0–1 tenure cliff (`34.9%`).
+2. **HR | Root Causes** — Compounding risk across all 8 MECE pillar combinations (`3.6% → 65.9%`), OverTime burnout heatmap by Job Role, Leaver vs. Active pay gap, and High-Talent exit signals.
+3. **HR | Outliers & Trends** — Tukey `1.5× IQR` outlier audit (`JobHopVelocity > 1.0/yr` = `31.2%`, high earners `>$16.6k/mo` = `4.4%`, L3 Sales Executive spike = `21.5%`), top 14 independent ML risk & protection drivers, and the annual salary hike audit.
+4. **HR | Flight Risk & ROI** — Active workforce exposure (`336` actionable staff = `27.3%`; `74` High-Risk), 5-fold calibration (`61.0% / 19.5% / 5.4%`), Actionable Expected Loss by Job Role (`$3.51M` total; `$1.75M` High-Talent), interactive **Target %** What-If ROI simulator, and prioritized Active Employee Watchlist.
 
-### Page 1: Executive KPI & Turnover Financial Exposure
-* **KPI Row**: Total Turnover Cost (\$12.33M), Regrettable Turnover Loss (\$6.46M), Active Headcount (1,233).
-* **Row 2**:
-  * *Clustered Column Chart*: Turnover Cost by Job Role (Sales Executives at \$4.63M, Lab Technicians at \$1.89M, Research Scientists at \$1.37M).
-  * *Donut Chart*: Regrettable (\$6.46M / 52.4%) vs. Standard Turnover (\$5.87M / 47.6%) financial split.
-* **Row 3**:
-  * *Clustered Bar Chart*: Attrition Rate by Department × OverTime (OverTime drives 30.5% turnover vs. 10.4% non-overtime).
-  * *Area Chart (Retention Cliff)*: Longitudinal attrition rate across `YearsAtCompany`, highlighting the acute 0–24 month cliff (29.8% attrition, 43% of all exits).
+### Dashboard Previews
 
-### Page 2: Pay-for-Performance & Meritocracy Audit
-* **KPI Row**: Base Payment Diff (-\$188.50/mo), Merit Hike Delta (+7.85%), Top Talent Retention Advantage (-0.3%), Recalibration Investment Required (\$400,968).
-* **Row 2**:
-  * *Clustered Bar Chart*: Median Base Pay by Job Role & Performance Rating (uncovers role-level base pay inversions).
-  * *100% Stacked Bar Chart*: Compensation Band Distribution by Rating (Under-Market `<0.85`, Competitive `0.85–1.15`, Above-Market `>1.15`).
-* **Row 3**:
-  * *Horizontal Bar Chart*: Underpaid Top Performers by Job Role (pinpoints the 30 active Rating 4 employees with `<0.85` CR).
-  * *Donut Chart*: Recalibration Budget Share by Department (R&D requires 63.7%, Sales 25.3%, HR 11.1%).
-
-### Page 3: Talent Retention & Flight-Risk Intelligence
-* **KPI Row (Talent Action Tiles)**:
-  * *Critical Retention Targets* (1 employee — \$15.8K exposure, emergency stay bonus).
-  * *High-Potential Watchlist* (14 employees — \$669.0K exposure, career pathing & compensation review).
-  * *Stable Future Leaders* (174 employees — \$18.66M exposure, 92.1% of top talent).
-* **Row 2**:
-  * *Horizontal Bar Chart*: Top 10 ML Attrition Drivers (Burnout Index 11.4%, Monthly Income 9.2%, Total Working Years 8.7%).
-  * *Scatter Quadrant*: The Burnout vs. Flight-Risk Quadrant (plots individual employees by Burnout Index vs. Flight-Risk %, bubble size = replacement cost).
-* **Row 3**:
-  * *Clustered Column Chart*: Top Talent Retention Exposure by Department (R&D \$461.1K, Sales \$223.6K).
-  * *AI Decomposition Tree*: Root-cause drilldown of at-risk talent by Department $\rightarrow$ Job Role $\rightarrow$ Compensation Band $\rightarrow$ OverTime.
+![Page 1 — HR Attrition Executive Overview](docs/assets/page1_overview.png)
+![Page 2 — HR Attrition Root-Cause Drivers](docs/assets/page2_root_cause_drivers.png)
+![Page 3 — Statistical Outliers & Employee Risk Explorer](docs/assets/page3_outliers_explorer.png)
 
 ---
 
-## 🧠 Machine Learning & Analytical Methodology
+## Repository Structure
 
-### 1. Domain Metric Engineering
-* **Compa-Ratio**: Individual salary relative to the median salary of their exact `JobRole` and `JobLevel`:
-  $$\text{CompaRatio} = \frac{\text{MonthlyIncome}}{\text{Median}(\text{MonthlyIncome}_{\text{Role, Level}})}$$
-* **Composite Burnout Index (0–100 scale)**:
-  $$\text{BurnoutIndex} = 30 \cdot \mathbb{I}_{\text{OverTime}} + 25 \cdot \mathbb{I}_{\text{WLB} \le 2} + 20 \cdot \mathbb{I}_{\text{FreqTravel}} + 15 \cdot \mathbb{I}_{\text{Commute} \ge 15} + 10 \cdot \mathbb{I}_{\text{EnvSat} \le 2}$$
-* **SHRM Turnover Replacement Cost**:
-  * Top Performers (`Rating = 4`): **1.25× Annual Base Salary**
-  * Senior / Management (`Level 3–5`): **1.00× Annual Base Salary**
-  * Junior / Mid-Level (`Level 1–2`): **0.75× Annual Base Salary**
-
-### 2. Predictive Modeling & Evaluation
-* **Models**: `RandomForestClassifier` (150 trees, max depth 6) alongside an L2-regularized `LogisticRegression` baseline.
-* **Leak-Free Scoring**: 5-Fold Stratified Out-of-Fold Cross-Validation (`cross_val_predict`) ensures no employee's probability score is evaluated on training data.
-* **ROC-AUC**: **0.814** (Random Forest) | **0.837** (Logistic Regression Baseline).
-* **Feature Importance**: Held-out permutation importance on out-of-sample data, eliminating cardinality bias.
-
----
-
-## 🛠️ How to Run & Reproduce
-
-### Prerequisites
-* Python 3.10+
-* Packages: `pandas`, `numpy`, `scikit-learn`
-* Microsoft Power BI Desktop (May 2024 or newer recommended)
-
-### Quickstart
-```bash
-# Clone the repository
-git clone https://github.com/ahmedelsayed7115/hr-talent-performance-analytics.git
-cd hr-talent-performance-analytics
-
-# Install Python dependencies
-pip install -r requirements.txt # or: pip install pandas numpy scikit-learn openpyxl
-
-# Run the complete data processing, ML, and metrics export pipeline
-python performance_analytics.py
+```text
+├── HR_Attrition_Executive_Dashboard.pbix      # Self-contained 4-page Power BI executive report
+├── HR_Attrition_Executive_Presentation.pptx   # 6-slide executive briefing with native charts & speaker notes
+├── pbip/                                      # Power BI Project source (PBIR + TMDL semantic model)
+│   ├── tp.pbip
+│   ├── tp.Report/                             # 4-page PBIR visual & bookmark definitions
+│   └── tp.SemanticModel/                      # 11-table Star Schema, 5 *:1 relationships, 134 DAX measures
+├── ml/
+│   └── train_flight_risk_model.py             # Pure-Python 5-fold CV L2 Logistic Regression (IRLS, 0.8395 AUC)
+├── sql/
+│   └── hr_attrition_analysis.sql              # Department attrition verification query (R&D 133, Sales 92, HR 12)
+└── docs/
+    ├── index.html                             # Live interactive GitHub Pages showcase (Chart.js + ROI Simulator)
+    └── assets/                                # High-resolution dashboard screenshots
 ```
 
-### Viewing the Dashboard
-Open [`HR_Executive_Dashboard.pbix`](HR_Executive_Dashboard.pbix) in **Power BI Desktop**. Navigate between pages using the custom sidebar app rail (`01`, `02`, `03`).
+---
+
+## Methodology & Technical Architecture
+
+- **Data Engineering & Star Schema (TMDL / Power Query M):** `0` missing values; `3` zero-variance constant columns removed (`EmployeeCount`, `Over18`, `StandardHours`); modeled into `11` tables (`Fact_HR_Attrition`, conformed dimensions, What-If parameter table, and `_Measures` with `134` `VAR`/`RETURN` DAX measures).
+- **Zero-Dependency Embedded ML:** Trained L2-regularized Logistic Regression (`λ = 20.0`) via Iteratively Reweighted Least Squares (IRLS) in pure Python (`stdlib` only) with 5-fold stratified CV (`ROC-AUC = 0.8395`), then embedded the exact unstandardized coefficients directly into Power Query M (`MaxDiff = 2.22e-16`) so Power BI refreshes flight-risk probabilities natively without external Python runtime dependencies.
+- **SQL Verification:** Confirmed exact department exit totals (`Research & Development: 133`, `Sales: 92`, `Human Resources: 12`).
 
 ---
 
-## 📄 License
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+## Author
+
+**Ahmed Abdelhamid Elsayed** — Data Analyst & Business Intelligence Specialist  
+[Portfolio Hub](https://ahmedelsayed7115.github.io/) · [LinkedIn](https://www.linkedin.com/in/ahmed715) · [GitHub](https://github.com/ahmedelsayed7115) · ahmedelsayed7115@gmail.com

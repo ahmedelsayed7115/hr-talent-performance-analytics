@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p3_OverTime_Popup",
+  "position": {
+    "x": 1192,
+    "y": 68,
+    "z": 17000,
+    "width": 210,
+    "height": 175,
+    "tabOrder": 17000
+  },
+  "visualGroup": {
+    "displayName": "OverTime_Popup",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

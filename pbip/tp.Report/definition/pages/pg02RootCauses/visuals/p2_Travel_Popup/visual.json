@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p2_Travel_Popup",
+  "position": {
+    "x": 1290,
+    "y": 68,
+    "z": 18000,
+    "width": 236,
+    "height": 195,
+    "tabOrder": 18000
+  },
+  "visualGroup": {
+    "displayName": "Travel_Popup",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

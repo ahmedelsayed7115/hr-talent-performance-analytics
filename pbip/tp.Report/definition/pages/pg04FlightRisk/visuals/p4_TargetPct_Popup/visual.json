@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p4_TargetPct_Popup",
+  "position": {
+    "x": 1260,
+    "y": 68,
+    "z": 18000,
+    "width": 260,
+    "height": 136,
+    "tabOrder": 18000
+  },
+  "visualGroup": {
+    "displayName": "TargetPct_Popup",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

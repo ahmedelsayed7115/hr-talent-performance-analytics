@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "Dept_Open"
+    },
+    {
+      "name": "JobLevel_Open"
+    },
+    {
+      "name": "OverTime_Open"
+    },
+    {
+      "name": "Travel_Open"
+    },
+    {
+      "name": "RiskTier_Open"
+    },
+    {
+      "name": "TalentTier_Open"
+    },
+    {
+      "name": "TargetPct_Open"
+    },
+    {
+      "name": "All_Popups_Closed"
+    },
+    {
+      "name": "Reset_All_Filters"
+    }
+  ]
+}

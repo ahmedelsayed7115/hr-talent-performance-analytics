@@ -1,0 +1,61 @@
+table Dim_RegrettableSignal
+	lineageTag: 1f56492b-c691-5f85-9b3f-aaa616bb7c92
+
+	column SignalKey
+		dataType: string
+		isHidden
+		lineageTag: 9700660f-8c2b-513f-b10d-0b2d56ec8c4d
+		summarizeBy: none
+		sourceColumn: SignalKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SignalLabel
+		dataType: string
+		lineageTag: 7bbd57af-fd43-5b83-8362-7eec8aa9cb18
+		summarizeBy: none
+		sourceColumn: SignalLabel
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SignalType
+		dataType: string
+		lineageTag: be7d46f7-26da-5b18-a67e-26cf3cec237f
+		summarizeBy: none
+		sourceColumn: SignalType
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8bde03a1-aef7-57ab-aee5-9a8e2009235d
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_RegrettableSignal = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [SignalKey = text, SignalLabel = text, SignalType = text, SortOrder = Int64.Type],
+				        {
+				            {"PAID_AT_MEDIAN", "Paid >= Role Median (Non-Pay)", "Non-Pay Proof", 1},
+				            {"LOW_JOB_SAT", "Low Job Satisfaction (1-2)", "Culture", 2},
+				            {"OVERTIME_YES", "Working OverTime = Yes", "Burnout", 3},
+				            {"LOW_ENV_SAT", "Low Environment Sat (1-2)", "Culture", 4},
+				            {"LOW_REL_SAT", "Low Relationship Sat (1-2)", "Culture", 5},
+				            {"NO_PROMO_3YR", "No Promotion >= 3 Years", "Career Growth", 6}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

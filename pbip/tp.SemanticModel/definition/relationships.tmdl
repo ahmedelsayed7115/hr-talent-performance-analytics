@@ -1,0 +1,20 @@
+relationship 40000000-0000-4000-8000-000000000001
+	fromColumn: Fact_HR_Attrition.Department
+	toColumn: Dim_Department.Department
+
+relationship 40000000-0000-4000-8000-000000000002
+	fromColumn: Fact_HR_Attrition.JobRole
+	toColumn: Dim_JobRole.JobRole
+
+relationship 40000000-0000-4000-8000-000000000003
+	fromColumn: Fact_HR_Attrition.EducationKey
+	toColumn: Dim_Education.EducationKey
+
+relationship 40000000-0000-4000-8000-000000000004
+	fromColumn: Fact_HR_Attrition.WorkConditionKey
+	toColumn: Dim_WorkCondition.WorkConditionKey
+
+relationship 40000000-0000-4000-8000-000000000005
+	fromColumn: Fact_HR_Attrition.EmployeeNumber
+	toColumn: Dim_Employee.EmployeeNumber
+

@@ -1,0 +1,23 @@
+table Param_RetentionTarget
+	lineageTag: a43aa6c8-2d5a-5c2d-a851-93e4e42a1a9e
+
+	column 'Retention Target %'
+		dataType: double
+		formatString: 0%;-0%;0%
+		lineageTag: 10320bb1-ae45-5115-82a2-1ca5e663fa68
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition Param_RetentionTarget = calculated
+		mode: import
+		source = GENERATESERIES(0.10, 0.80, 0.05)
+
+	annotation PBI_Id = cf7097a92405565ca94d1c7da0c4207f
+

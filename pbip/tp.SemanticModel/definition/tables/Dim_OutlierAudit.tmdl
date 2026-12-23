@@ -1,0 +1,69 @@
+table Dim_OutlierAudit
+	lineageTag: 2f24e3d2-002c-5929-8702-cb9c4d312db7
+
+	column CohortKey
+		dataType: string
+		isHidden
+		lineageTag: 83e65dfa-88e7-54d5-b256-50b970f21f2b
+		summarizeBy: none
+		sourceColumn: CohortKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CohortName
+		dataType: string
+		lineageTag: 07740dc2-10dd-5071-87b6-900990fd21c5
+		summarizeBy: none
+		sourceColumn: CohortName
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column RuleDefinition
+		dataType: string
+		lineageTag: 8cced340-df03-56a8-a3e0-883e5516fdcb
+		summarizeBy: none
+		sourceColumn: RuleDefinition
+
+		annotation SummarizationSetBy = Automatic
+
+	column Verdict
+		dataType: string
+		lineageTag: c855b81f-47a0-552c-abc9-08663e3a011b
+		summarizeBy: none
+		sourceColumn: Verdict
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 519dc05b-8474-5764-931b-9ff3b9639e10
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_OutlierAudit = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [CohortKey = text, CohortName = text, RuleDefinition = text, Verdict = text, SortOrder = Int64.Type],
+				        {
+				            {"JOB_HOPPER", "Job-Hopper Outliers", "> 1.0 jobs / career yr", "Flight Risk", 1},
+				            {"L3_SALES_EXEC", "L3 Sales Exec Anomaly", "Level 3 Sales Execs", "Flight Risk", 2},
+				            {"HIGH_EARNER", "High-Earner Outliers", "Monthly Pay > $16.6k", "Well Retained", 3},
+				            {"LONG_TENURE", "Long-Tenure Veterans", "Company Tenure > 18 yrs", "Low Risk", 4},
+				            {"HIGH_HIKE", "High Salary Hike (>=20%)", "Annual Hike >= 20%", "No Hike Impact", 5},
+				            {"LOW_HIKE", "Low Salary Hike (11-14%)", "Annual Hike 11%-14%", "At Baseline", 6}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,568 @@
+table Fact_HR_Attrition
+	lineageTag: 30000000-0000-4000-8000-000000000001
+
+	column EmployeeNumber
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: EmployeeNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		isHidden
+		lineageTag: 30000000-0000-4000-8000-000000000003
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobRole
+		dataType: string
+		isHidden
+		lineageTag: 30000000-0000-4000-8000-000000000004
+		summarizeBy: none
+		sourceColumn: JobRole
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationKey
+		dataType: string
+		isHidden
+		lineageTag: 30000000-0000-4000-8000-000000000005
+		summarizeBy: none
+		sourceColumn: EducationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkConditionKey
+		dataType: string
+		isHidden
+		lineageTag: 30000000-0000-4000-8000-000000000006
+		summarizeBy: none
+		sourceColumn: WorkConditionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attrition
+		dataType: string
+		lineageTag: 30000000-0000-4000-8000-000000000007
+		summarizeBy: none
+		sourceColumn: Attrition
+
+		annotation SummarizationSetBy = Automatic
+
+	column AttritionFlag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-000000000008
+		summarizeBy: none
+		sourceColumn: AttritionFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActiveFlag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-000000000009
+		summarizeBy: none
+		sourceColumn: ActiveFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-00000000000a
+		summarizeBy: none
+		sourceColumn: JobLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyIncome
+		dataType: int64
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 30000000-0000-4000-8000-00000000000b
+		summarizeBy: none
+		sourceColumn: MonthlyIncome
+
+		annotation SummarizationSetBy = Automatic
+
+	column DailyRate
+		dataType: int64
+		formatString: \$#,0
+		lineageTag: 30000000-0000-4000-8000-00000000000c
+		summarizeBy: none
+		sourceColumn: DailyRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column HourlyRate
+		dataType: int64
+		formatString: \$#,0
+		lineageTag: 30000000-0000-4000-8000-00000000000d
+		summarizeBy: none
+		sourceColumn: HourlyRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyRate
+		dataType: int64
+		formatString: \$#,0
+		lineageTag: 30000000-0000-4000-8000-00000000000e
+		summarizeBy: none
+		sourceColumn: MonthlyRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column PercentSalaryHike
+		dataType: int64
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-00000000000f
+		summarizeBy: none
+		sourceColumn: PercentSalaryHike
+
+		annotation SummarizationSetBy = Automatic
+
+	column DistanceFromHome
+		dataType: int64
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-000000000010
+		summarizeBy: none
+		sourceColumn: DistanceFromHome
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsAtCompany
+		dataType: int64
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-000000000011
+		summarizeBy: none
+		sourceColumn: YearsAtCompany
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsInCurrentRole
+		dataType: int64
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-000000000012
+		summarizeBy: none
+		sourceColumn: YearsInCurrentRole
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsSinceLastPromotion
+		dataType: int64
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-000000000013
+		summarizeBy: none
+		sourceColumn: YearsSinceLastPromotion
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsWithCurrManager
+		dataType: int64
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-000000000014
+		summarizeBy: none
+		sourceColumn: YearsWithCurrManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalWorkingYears
+		dataType: int64
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-000000000015
+		summarizeBy: none
+		sourceColumn: TotalWorkingYears
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumCompaniesWorked
+		dataType: int64
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-000000000016
+		summarizeBy: none
+		sourceColumn: NumCompaniesWorked
+
+		annotation SummarizationSetBy = Automatic
+
+	column TrainingTimesLastYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-000000000017
+		summarizeBy: none
+		sourceColumn: TrainingTimesLastYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-000000000018
+		summarizeBy: none
+		sourceColumn: JobSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnvironmentSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-000000000019
+		summarizeBy: none
+		sourceColumn: EnvironmentSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column RelationshipSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-00000000001a
+		summarizeBy: none
+		sourceColumn: RelationshipSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkLifeBalance
+		dataType: int64
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-00000000001b
+		summarizeBy: none
+		sourceColumn: WorkLifeBalance
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobInvolvement
+		dataType: int64
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-00000000001c
+		summarizeBy: none
+		sourceColumn: JobInvolvement
+
+		annotation SummarizationSetBy = Automatic
+
+	column PerformanceRating
+		dataType: int64
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-00000000001d
+		summarizeBy: none
+		sourceColumn: PerformanceRating
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsToxicTriangle
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-00000000001e
+		summarizeBy: none
+		sourceColumn: IsToxicTriangle
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsJobHopperOutlier
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-00000000001f
+		summarizeBy: none
+		sourceColumn: IsJobHopperOutlier
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsHighEarnerOutlier
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 30000000-0000-4000-8000-000000000020
+		summarizeBy: none
+		sourceColumn: IsHighEarnerOutlier
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsLongTenureOutlier
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 52c72606-d1b7-5d77-91dc-0572d63a1890
+		summarizeBy: none
+		sourceColumn: IsLongTenureOutlier
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoleMedianIncome
+		dataType: double
+		isHidden
+		formatString: \$#,0
+		lineageTag: 1e71c3e0-7ada-5ac6-9f8e-5f7196ffb9de
+		summarizeBy: none
+		sourceColumn: RoleMedianIncome
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstReplCostFloor
+		dataType: double
+		isHidden
+		formatString: \$#,0
+		lineageTag: 8cac43f9-91ff-53b1-a30a-1f28e908a3ad
+		summarizeBy: none
+		sourceColumn: EstReplCostFloor
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstReplCostTiered
+		dataType: double
+		isHidden
+		formatString: \$#,0
+		lineageTag: ebbbdcb3-e988-5d0e-99fa-c4aa09780e4b
+		summarizeBy: none
+		sourceColumn: EstReplCostTiered
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsHighTalent
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7656a766-d452-5587-8f38-dc9fdb0e3ceb
+		summarizeBy: none
+		sourceColumn: IsHighTalent
+
+		annotation SummarizationSetBy = Automatic
+
+	column TalentTier
+		dataType: string
+		lineageTag: 37ab49dd-5e11-55a0-bf03-d8f1012deaef
+		summarizeBy: none
+		sourceColumn: TalentTier
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrimaryAttritionReason
+		dataType: string
+		lineageTag: 6e953b02-56e6-58ab-94fc-b20655814978
+		summarizeBy: none
+		sourceColumn: PrimaryAttritionReason
+		sortByColumn: PrimaryReasonSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrimaryReasonSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 32835603-6b06-590f-a3f3-2b9bbd47cac9
+		summarizeBy: none
+		sourceColumn: PrimaryReasonSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsBurnoutPillar
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1e6e9425-7836-5b87-8dca-84a874e8fe4d
+		summarizeBy: none
+		sourceColumn: IsBurnoutPillar
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsPayEquityPillar
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3c60be3a-d522-590e-90c5-2c8e2b885497
+		summarizeBy: none
+		sourceColumn: IsPayEquityPillar
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCulturePillar
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c335a578-7630-5dff-a440-e3a94f3216e3
+		summarizeBy: none
+		sourceColumn: IsCulturePillar
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsZeroTraining
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7baceb74-7387-53b7-81d5-441ddd1b30d6
+		summarizeBy: none
+		sourceColumn: IsZeroTraining
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompoundingSegment
+		dataType: string
+		lineageTag: 27bd0f3f-7e33-57a0-b90a-50096cfa334c
+		summarizeBy: none
+		sourceColumn: CompoundingSegment
+		sortByColumn: CompoundingSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompoundingSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e7038b80-6120-50b6-8afe-044a77650ce2
+		summarizeBy: none
+		sourceColumn: CompoundingSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column FlightRiskProb
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 84affdab-70fa-55d0-a428-b7b0afe333ea
+		summarizeBy: none
+		sourceColumn: FlightRiskProb
+
+		annotation SummarizationSetBy = Automatic
+
+	column ML_RiskTier
+		dataType: string
+		lineageTag: c5b5ad7b-d82a-5018-b022-b2da7a41016c
+		summarizeBy: none
+		sourceColumn: ML_RiskTier
+		sortByColumn: ML_RiskTierSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column ML_RiskTierSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 921f168f-99fb-55da-851d-05b5cea31bcc
+		summarizeBy: none
+		sourceColumn: ML_RiskTierSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpectedAttritionLoss
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 7d5e70dc-4163-5b57-bba1-8f2aa4fe97e0
+		summarizeBy: none
+		sourceColumn: ExpectedAttritionLoss
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobHopVelocity
+		dataType: double
+		formatString: 0.00
+		lineageTag: 30000000-0000-4000-8000-00000000009a
+		summarizeBy: none
+		sourceColumn: JobHopVelocity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_HR_Attrition = m
+		mode: import
+		source =
+				let
+				    Source = stg_HR_Raw,
+				    RoleMedians = Table.Group(Source, {"JobRole"}, {{"RoleMedianIncome", each List.Median([MonthlyIncome]), type number}}),
+				    JoinedMed = Table.NestedJoin(Source, {"JobRole"}, RoleMedians, {"JobRole"}, "MedTbl", JoinKind.LeftOuter),
+				    ExpandedMed = Table.ExpandTableColumn(JoinedMed, "MedTbl", {"RoleMedianIncome"}, {"RoleMedianIncome"}),
+				    AddAttritionFlag = Table.AddColumn(ExpandedMed, "AttritionFlag", each if [Attrition] = "Yes" then 1 else 0, Int64.Type),
+				    AddActiveFlag = Table.AddColumn(AddAttritionFlag, "ActiveFlag", each if [Attrition] = "No" then 1 else 0, Int64.Type),
+				    AddToxic = Table.AddColumn(AddActiveFlag, "IsToxicTriangle", each if [OverTime] = "Yes" and [StockOptionLevel] = 0 and [JobLevel] = 1 then 1 else 0, Int64.Type),
+				    AddJobHopVel = Table.AddColumn(AddToxic, "JobHopVelocity", each [NumCompaniesWorked] / (if [TotalWorkingYears] < 1 then 1 else [TotalWorkingYears]), type number),
+				    AddJobHopper = Table.AddColumn(AddJobHopVel, "IsJobHopperOutlier", each if [JobHopVelocity] > 1.0 then 1 else 0, Int64.Type),
+				    AddHighEarner = Table.AddColumn(AddJobHopper, "IsHighEarnerOutlier", each if [MonthlyIncome] > 16583 then 1 else 0, Int64.Type),
+				    AddLongTenure = Table.AddColumn(AddHighEarner, "IsLongTenureOutlier", each if [YearsAtCompany] > 18 then 1 else 0, Int64.Type),
+				    AddCostFloor = Table.AddColumn(AddLongTenure, "EstReplCostFloor", each [MonthlyIncome] * 12 * 0.5, type number),
+				    AddCostTiered = Table.AddColumn(AddCostFloor, "EstReplCostTiered", each [MonthlyIncome] * 12 * (if [JobLevel] <= 2 then 0.5 else if [JobLevel] = 3 then 1.0 else 1.5), type number),
+				    AddHighTalent = Table.AddColumn(AddCostTiered, "IsHighTalent", each if [PerformanceRating] = 4 or [JobLevel] >= 3 then 1 else 0, Int64.Type),
+				    AddTalentTier = Table.AddColumn(AddHighTalent, "TalentTier", each if [IsHighTalent] = 1 then "High Talent" else "Standard", type text),
+				    AddBurnoutPillar = Table.AddColumn(AddTalentTier, "IsBurnoutPillar", each if [OverTime] = "Yes" or [BusinessTravel] = "Travel_Frequently" or [WorkLifeBalance] = 1 then 1 else 0, Int64.Type),
+				    AddPayPillar = Table.AddColumn(AddBurnoutPillar, "IsPayEquityPillar", each if [StockOptionLevel] = 0 or [MonthlyIncome] < 3000 then 1 else 0, Int64.Type),
+				    AddCulturePillar = Table.AddColumn(AddPayPillar, "IsCulturePillar", each if ([EnvironmentSatisfaction] + [JobSatisfaction] + [RelationshipSatisfaction] + [JobInvolvement]) / 4 <= 2.25 then 1 else 0, Int64.Type),
+				    AddZeroTrain = Table.AddColumn(AddCulturePillar, "IsZeroTraining", each if [TrainingTimesLastYear] = 0 then 1 else 0, Int64.Type),
+				    AddPrimaryReason = Table.AddColumn(AddZeroTrain, "PrimaryAttritionReason", each
+				        let
+				            avgSat = ([EnvironmentSatisfaction] + [JobSatisfaction] + [RelationshipSatisfaction] + [JobInvolvement]) / 4,
+				            sBurn = (if [OverTime] = "Yes" then 2.0 else 0.0) + (if [BusinessTravel] = "Travel_Frequently" then 1.0 else 0.0) + (if [WorkLifeBalance] = 1 then 1.0 else 0.0),
+				            sCult = (if avgSat <= 2.25 then 2.0 else 0.0) + (if [JobSatisfaction] = 1 then 0.75 else 0.0) + (if [EnvironmentSatisfaction] = 1 then 0.75 else 0.0),
+				            sPay  = (if [MonthlyIncome] < [RoleMedianIncome] then 1.5 else 0.0) + (if [StockOptionLevel] = 0 then 1.25 else 0.0) + (if [YearsSinceLastPromotion] >= 3 or [YearsAtCompany] <= 1 then 0.75 else 0.0),
+				            mx = List.Max({sBurn, sCult, sPay})
+				        in
+				            if mx < 1.0 then "Other / Personal"
+				            else if sBurn = mx then "Workload & Burnout"
+				            else if sCult = mx then "Work Environment & Culture"
+				            else "Pay, Equity & Career Growth", type text),
+				    AddPrimarySort = Table.AddColumn(AddPrimaryReason, "PrimaryReasonSort", each
+				        if [PrimaryAttritionReason] = "Workload & Burnout" then 1
+				        else if [PrimaryAttritionReason] = "Work Environment & Culture" then 2
+				        else if [PrimaryAttritionReason] = "Pay, Equity & Career Growth" then 3
+				        else 4, Int64.Type),
+				    AddCompounding = Table.AddColumn(AddPrimarySort, "CompoundingSegment", each
+				        let b = [IsBurnoutPillar], p = [IsPayEquityPillar], c = [IsCulturePillar]
+				        in
+				            if b = 0 and p = 0 and c = 0 then "0. No Risk Pillars"
+				            else if b = 1 and p = 0 and c = 0 then "1. Burnout Only"
+				            else if b = 0 and p = 1 and c = 0 then "2. Pay & Equity Only"
+				            else if b = 0 and p = 0 and c = 1 then "3. Culture Only"
+				            else if b = 1 and p = 0 and c = 1 then "4. Burnout + Culture"
+				            else if b = 0 and p = 1 and c = 1 then "5. Pay + Culture"
+				            else if b = 1 and p = 1 and c = 0 then "6. Burnout + Pay"
+				            else "7. All 3 Pillars", type text),
+				    AddCompSort = Table.AddColumn(AddCompounding, "CompoundingSort", each
+				        let b = [IsBurnoutPillar], p = [IsPayEquityPillar], c = [IsCulturePillar]
+				        in
+				            if b = 0 and p = 0 and c = 0 then 1
+				            else if b = 1 and p = 0 and c = 0 then 2
+				            else if b = 0 and p = 1 and c = 0 then 3
+				            else if b = 0 and p = 0 and c = 1 then 4
+				            else if b = 1 and p = 0 and c = 1 then 5
+				            else if b = 0 and p = 1 and c = 1 then 6
+				            else if b = 1 and p = 1 and c = 0 then 7
+				            else 8, Int64.Type),
+				    AddFlightRiskProb = Table.AddColumn(AddCompSort, "FlightRiskProb", each
+				        let
+				            z = 2.6172287535 + (-0.0265671914 * [Age]) + (-0.0002736833 * [DailyRate]) + (0.0334083910 * [DistanceFromHome]) + (0.0017603834 * [Education]) + (-0.3181437145 * [EnvironmentSatisfaction]) + (0.0005189754 * [HourlyRate]) + (-0.4510870090 * [JobInvolvement]) + (-0.1216823977 * [JobLevel]) + (-0.3235816215 * [JobSatisfaction]) + (-0.0000218788 * [MonthlyIncome]) + (0.0000029185 * [MonthlyRate]) + (0.1363854028 * [NumCompaniesWorked]) + (-0.0185138826 * [PercentSalaryHike]) + (0.0798236629 * [PerformanceRating]) + (-0.1873340234 * [RelationshipSatisfaction]) + (-0.1991064082 * [StockOptionLevel]) + (-0.0301554462 * [TotalWorkingYears]) + (-0.1475327453 * [TrainingTimesLastYear]) + (-0.2790092214 * [WorkLifeBalance]) + (0.0245299386 * [YearsAtCompany]) + (-0.0800751755 * [YearsInCurrentRole]) + (0.1232860195 * [YearsSinceLastPromotion]) + (-0.0759448569 * [YearsWithCurrManager]) + (if [OverTime] = "Yes" then 1.5763789906 else 0) + (if [BusinessTravel] = "Travel_Frequently" then 0.7063159211 else 0) + (if [BusinessTravel] = "Non-Travel" then -0.7143095713 else 0) + (if [MaritalStatus] = "Single" then 0.6477732388 else 0) + (if [MaritalStatus] = "Divorced" then -0.2368175144 else 0) + (if [Gender] = "Male" then 0.3051773122 else 0) + (if [Department] = "Sales" then 0.4833877811 else 0) + (if [Department] = "Human Resources" then 0.1975041592 else 0) + (if [JobRole] = "Sales Representative" then 0.9903916793 else 0) + (if [JobRole] = "Laboratory Technician" then 0.8500040760 else 0) + (if [JobRole] = "Sales Executive" then 0.2901073862 else 0) + (if [JobRole] = "Research Scientist" then 0.1255621270 else 0) + (if [JobRole] = "Human Resources" then 0.7924661961 else 0)
+				        in
+				            1 / (1 + Number.Exp(-z)), type number),
+				    AddRiskTier = Table.AddColumn(AddFlightRiskProb, "ML_RiskTier", each
+				        if [FlightRiskProb] >= 0.35 then "High Risk"
+				        else if [FlightRiskProb] >= 0.15 then "Medium Risk"
+				        else "Low Risk", type text),
+				    AddRiskTierSort = Table.AddColumn(AddRiskTier, "ML_RiskTierSort", each
+				        if [FlightRiskProb] >= 0.35 then 1
+				        else if [FlightRiskProb] >= 0.15 then 2
+				        else 3, Int64.Type),
+				    AddExpLoss = Table.AddColumn(AddRiskTierSort, "ExpectedAttritionLoss", each
+				        if [Attrition] = "No" then [FlightRiskProb] * [EstReplCostTiered] else 0, type number),
+				    SelectedCols = Table.SelectColumns(AddExpLoss, {
+				        "EmployeeNumber", "Department", "JobRole", "EducationKey", "WorkConditionKey",
+				        "Attrition", "AttritionFlag", "ActiveFlag", "JobLevel",
+				        "MonthlyIncome", "DailyRate", "HourlyRate", "MonthlyRate", "PercentSalaryHike",
+				        "DistanceFromHome", "YearsAtCompany", "YearsInCurrentRole", "YearsSinceLastPromotion",
+				        "YearsWithCurrManager", "TotalWorkingYears", "NumCompaniesWorked", "TrainingTimesLastYear",
+				        "JobSatisfaction", "EnvironmentSatisfaction", "RelationshipSatisfaction",
+				        "WorkLifeBalance", "JobInvolvement", "PerformanceRating",
+				        "IsToxicTriangle", "JobHopVelocity", "IsJobHopperOutlier", "IsHighEarnerOutlier", "IsLongTenureOutlier",
+				        "RoleMedianIncome", "EstReplCostFloor", "EstReplCostTiered",
+				        "IsHighTalent", "TalentTier", "PrimaryAttritionReason", "PrimaryReasonSort",
+				        "IsBurnoutPillar", "IsPayEquityPillar", "IsCulturePillar", "IsZeroTraining",
+				        "CompoundingSegment", "CompoundingSort",
+				        "FlightRiskProb", "ML_RiskTier", "ML_RiskTierSort", "ExpectedAttritionLoss"
+				    })
+				in
+				    SelectedCols
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

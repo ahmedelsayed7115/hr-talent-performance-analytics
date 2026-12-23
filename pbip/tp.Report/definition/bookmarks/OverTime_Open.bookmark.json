@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "OverTime_Open",
+  "name": "OverTime_Open",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "p1_Dept_Popup",
+      "p1_JobLevel_Popup",
+      "p1_OverTime_Popup",
+      "p1_Travel_Popup",
+      "p2_Dept_Popup",
+      "p2_JobLevel_Popup",
+      "p2_OverTime_Popup",
+      "p2_Travel_Popup",
+      "p3_Dept_Popup",
+      "p3_JobLevel_Popup",
+      "p3_OverTime_Popup",
+      "p3_Travel_Popup",
+      "p4_Dept_Popup",
+      "p4_RiskTier_Popup",
+      "p4_Talent_Popup",
+      "p4_TargetPct_Popup"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "pg01Overview",
+    "sections": {
+      "pg01Overview": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "p1_Dept_Popup": {
+            "isHidden": true
+          },
+          "p1_JobLevel_Popup": {
+            "isHidden": true
+          },
+          "p1_OverTime_Popup": {
+            "isHidden": false
+          },
+          "p1_Travel_Popup": {
+            "isHidden": true
+          }
+        }
+      },
+      "pg02RootCauses": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "p2_Dept_Popup": {
+            "isHidden": true
+          },
+          "p2_JobLevel_Popup": {
+            "isHidden": true
+          },
+          "p2_OverTime_Popup": {
+            "isHidden": false
+          },
+          "p2_Travel_Popup": {
+            "isHidden": true
+          }
+        }
+      },
+      "pg03OutliersML": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "p3_Dept_Popup": {
+            "isHidden": true
+          },
+          "p3_JobLevel_Popup": {
+            "isHidden": true
+          },
+          "p3_OverTime_Popup": {
+            "isHidden": false
+          },
+          "p3_Travel_Popup": {
+            "isHidden": true
+          }
+        }
+      },
+      "pg04FlightRisk": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "p4_Dept_Popup": {
+            "isHidden": true
+          },
+          "p4_RiskTier_Popup": {
+            "isHidden": true
+          },
+          "p4_Talent_Popup": {
+            "isHidden": true
+          },
+          "p4_TargetPct_Popup": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "Reset_All_Filters",
+  "name": "Reset_All_Filters",
+  "options": {
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "pg01Overview",
+    "sections": {
+      "pg01Overview": {
+        "visualContainers": {
+          "p1_Dept_PopupSlicer": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          },
+          "p1_JobLevel_PopupSlicer": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          },
+          "p1_OverTime_PopupSlicer": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          },
+          "p1_Travel_PopupSlicer": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          }
+        },
+        "visualContainerGroups": {
+          "p1_Dept_Popup": {
+            "isHidden": true
+          },
+          "p1_JobLevel_Popup": {
+            "isHidden": true
+          },
+          "p1_OverTime_Popup": {
+            "isHidden": true
+          },
+          "p1_Travel_Popup": {
+            "isHidden": true
+          }
+        }
+      },
+      "pg02RootCauses": {
+        "visualContainers": {
+          "p2_Dept_PopupSlicer": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          },
+          "p2_JobLevel_PopupSlicer": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          },
+          "p2_OverTime_PopupSlicer": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          },
+          "p2_Travel_PopupSlicer": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          }
+        },
+        "visualContainerGroups": {
+          "p2_Dept_Popup": {
+            "isHidden": true
+          },
+          "p2_JobLevel_Popup": {
+            "isHidden": true
+          },
+          "p2_OverTime_Popup": {
+            "isHidden": true
+          },
+          "p2_Travel_Popup": {
+            "isHidden": true
+          }
+        }
+      },
+      "pg03OutliersML": {
+        "visualContainers": {
+          "p3_Dept_PopupSlicer": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          },
+          "p3_JobLevel_PopupSlicer": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          },
+          "p3_OverTime_PopupSlicer": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          },
+          "p3_Travel_PopupSlicer": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          }
+        },
+        "visualContainerGroups": {
+          "p3_Dept_Popup": {
+            "isHidden": true
+          },
+          "p3_JobLevel_Popup": {
+            "isHidden": true
+          },
+          "p3_OverTime_Popup": {
+            "isHidden": true
+          },
+          "p3_Travel_Popup": {
+            "isHidden": true
+          }
+        }
+      },
+      "pg04FlightRisk": {
+        "visualContainers": {
+          "p4_Dept_PopupSlicer": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          },
+          "p4_RiskTier_PopupSlicer": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          },
+          "p4_Talent_PopupSlicer": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          },
+          "p4_TargetPct_PopupSlicer": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          }
+        },
+        "visualContainerGroups": {
+          "p4_Dept_Popup": {
+            "isHidden": true
+          },
+          "p4_RiskTier_Popup": {
+            "isHidden": true
+          },
+          "p4_Talent_Popup": {
+            "isHidden": true
+          },
+          "p4_TargetPct_Popup": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

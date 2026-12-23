@@ -1,0 +1,76 @@
+table Dim_MLDrivers
+	lineageTag: 59934999-1c87-590b-80be-b14cb4a0a877
+
+	column Feature
+		dataType: string
+		lineageTag: f19db777-89ad-5228-b767-49b8714f980f
+		summarizeBy: none
+		sourceColumn: Feature
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column StdCoef
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 0523ad6f-c9d6-58bd-9653-15b3dba72ac1
+		summarizeBy: none
+		sourceColumn: StdCoef
+
+		annotation SummarizationSetBy = Automatic
+
+	column AbsCoef
+		dataType: double
+		formatString: 0.00
+		lineageTag: 21ade11d-d2d1-594b-80c5-a6b472750e54
+		summarizeBy: none
+		sourceColumn: AbsCoef
+
+		annotation SummarizationSetBy = Automatic
+
+	column Direction
+		dataType: string
+		lineageTag: 3dcb777a-9776-57ca-85a4-c7a568b07262
+		summarizeBy: none
+		sourceColumn: Direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7dbaf3c4-0a53-55fa-ae0d-70904706dbe0
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_MLDrivers = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Feature = text, StdCoef = number, AbsCoef = number, Direction = text, SortOrder = Int64.Type],
+				        {
+				            {"OverTime = Yes", 0.7101, 0.7101, "Increases Risk", 1},
+				            {"Years Since Last Promotion", 0.3971, 0.3971, "Increases Risk", 2},
+				            {"Job Satisfaction", -0.3567, 0.3567, "Reduces Risk", 3},
+				            {"Environment Satisfaction", -0.3476, 0.3476, "Reduces Risk", 4},
+				            {"Prior Companies Worked", 0.3406, 0.3406, "Increases Risk", 5},
+				            {"Role: Lab Technician", 0.3238, 0.3238, "Increases Risk", 6},
+				            {"Job Involvement", -0.3209, 0.3209, "Reduces Risk", 7},
+				            {"Marital Status: Single", 0.3021, 0.3021, "Increases Risk", 8},
+				            {"Years in Current Role", -0.2900, 0.2900, "Reduces Risk", 9},
+				            {"Frequent Travel", 0.2762, 0.2762, "Increases Risk", 10},
+				            {"Years with Manager", -0.2709, 0.2709, "Reduces Risk", 11},
+				            {"Commute Distance", 0.2707, 0.2707, "Increases Risk", 12}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
